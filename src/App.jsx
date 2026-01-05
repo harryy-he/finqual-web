@@ -226,11 +226,11 @@ function Footer() {
         <p>© {new Date().getFullYear()} Finqual. All rights reserved.</p>
 
         {/* Center */}
-        <div className="flex items-center gap-2 text-slate-500">
+        <div className="flex items-center gap-2 text-white text-base">
           {/* Email icon */}
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            className="h-4 w-4"
+            className="h-5 w-5"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
