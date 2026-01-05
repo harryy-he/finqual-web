@@ -566,7 +566,7 @@ function RegisterPage() {
   const [errorMsg, setErrorMsg] = useState('');
 
   // API key generation handled by backend and emailed to user
-  const FREE_ENDPOINT = 'http://finqual.leapcell.app/internal/get-free-api';
+  const FREE_ENDPOINT = 'https://finqual.leapcell.app/internal/get-free-api';
   const PRO_CHECKOUT_ENDPOINT = 'https://finqual.leapcell.app/start-checkout';
 
   const onSubmit = async (e) => {
