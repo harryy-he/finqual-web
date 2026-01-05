@@ -54,7 +54,7 @@ const PRICING_TIERS = [
     name: 'Pro',
     price: '$9.99/mo',
     features: ['Up to 1000 API calls/month', '30 requests/minute', 'Past 20 years of data', 'All financial endpoints'],
-    popular: true
+    popular: false
   }
 ];
 
@@ -594,7 +594,10 @@ function RegisterPage() {
   const tier = useMemo(() => {
     const params = new URLSearchParams(location.search);
     const t = (params.get('tier') || 'free').toLowerCase();
-    return t === 'pro' ? 'pro' : 'free';
+
+    if (t === 'basic') return 'basic';
+    if (t === 'pro') return 'pro';
+    return 'free';
   }, [location.search]);
 
   const [email, setEmail] = useState('');
@@ -639,7 +642,7 @@ function RegisterPage() {
       const res = await fetch(PRO_CHECKOUT_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email: cleanEmail, tier: 'pro' })
+        body: JSON.stringify({ email: cleanEmail, tier })
       });
 
       if (!res.ok) {
@@ -686,17 +689,22 @@ function RegisterPage() {
           <div>
             <h1 className="text-3xl font-semibold text-white">Get your API key</h1>
             <p className="text-slate-300 mt-2">
-              Enter your email to {tier === 'pro' ? 'subscribe to Pro' : 'generate a Free'} API key.
+              Enter your email to{' '}
+              {tier === 'free'
+                ? 'generate a Free API key.'
+                : `subscribe to ${tier === 'basic' ? 'Basic' : 'Pro'}.`}
             </p>
           </div>
           <span
             className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold border ${
-              tier === 'pro'
-                ? 'bg-blue-500/10 text-blue-300 border-blue-500/30'
-                : 'bg-slate-800/60 text-slate-200 border-slate-700'
+              tier === 'free'
+                ? 'bg-slate-800/60 text-slate-200 border-slate-700'
+                : tier === 'basic'
+                  ? 'bg-blue-500/10 text-blue-300 border-blue-500/30'
+                  : 'bg-purple-500/10 text-purple-300 border-purple-500/30'
             }`}
           >
-            {tier === 'pro' ? 'Pro' : 'Free'}
+            {tier === 'free' ? 'Free' : tier === 'basic' ? 'Basic' : 'Pro'}
           </span>
         </div>
 
@@ -712,9 +720,9 @@ function RegisterPage() {
                 className="w-full rounded-md bg-slate-950 border border-slate-800 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
               />
               <p className="text-xs text-slate-500 mt-2">
-                {tier === 'pro'
-                  ? 'We’ll use this email for your subscription and to deliver your Pro API key.'
-                  : 'We use your email to identify your API key and usage tier.'}
+                {tier === 'free'
+                  ? 'We use your email to identify your API key and usage tier.'
+                  : `We’ll use this email for your ${tier === 'basic' ? 'Basic' : 'Pro'} subscription and to deliver your API key.`}
               </p>
             </div>
 
@@ -725,12 +733,12 @@ function RegisterPage() {
                 className="inline-flex items-center justify-center px-5 py-3 rounded-md bg-blue-500 hover:bg-blue-600 disabled:opacity-60 disabled:cursor-not-allowed text-white font-medium transition"
               >
                 {status === 'loading'
-                  ? tier === 'pro'
-                    ? 'Redirecting…'
-                    : 'Generating…'
-                  : tier === 'pro'
-                    ? 'Pay with Stripe'
-                    : 'Generate API key'}
+                  ? tier === 'free'
+                    ? 'Generating…'
+                    : 'Redirecting…'
+                  : tier === 'free'
+                    ? 'Generate API key'
+                    : 'Pay with Stripe'}    
               </button>
 
               <button
@@ -757,7 +765,7 @@ function RegisterPage() {
               </div>
             )}
 
-            {status === 'loading' && tier === 'pro' && (
+            {status === 'loading' && tier !== 'free' && (
               <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 text-sm text-blue-200">
                 Redirecting you to checkout…
               </div>
