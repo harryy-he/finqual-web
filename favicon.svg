@@ -1,0 +1,10 @@
+<!-- public/favicon.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- background (matches dark UI) -->
+  <rect width="32" height="32" rx="6" fill="#020617"></rect>
+
+  <!-- bars -->
+  <rect x="9" y="16" width="3" height="8" rx="1" fill="white"></rect>
+  <rect x="15" y="10" width="3" height="14" rx="1" fill="white"></rect>
+  <rect x="21" y="13" width="3" height="11" rx="1" fill="white"></rect>
+</svg>
