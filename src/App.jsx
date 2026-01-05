@@ -45,9 +45,15 @@ const PRICING_TIERS = [
     popular: false
   },
   {
+    name: 'Basic',
+    price: '$4.99/mo',
+    features: ['Up to 500 API calls/month', '10 requests/minute', 'Past 10 years of data', 'All financial endpoints'],
+    popular: true
+  },
+  {
     name: 'Pro',
-    price: '$8.99/mo',
-    features: ['Up to 1000 API calls/month', '30 requests/minute', 'Past 10 years of data', 'All financial endpoints'],
+    price: '$9.99/mo',
+    features: ['Up to 1000 API calls/month', '30 requests/minute', 'Past 20 years of data', 'All financial endpoints'],
     popular: true
   }
 ];
@@ -323,11 +329,15 @@ function LandingPage() {
         <div>
           <h2 className="text-2xl font-semibold text-white mb-4">About Finqual</h2>
           <p className="text-white text-lg leading-relaxed">
-            Our mission at <span className="font-semibold">Finqual</span> is to democratize access to fundamental
-            financial data. We aim to provide high-quality, reliable financial statements and key ratios to developers,
-            analysts, and researchers without charging exorbitant fees like traditional providers such as Bloomberg or
-            other premium APIs. Everyone should have the tools to build data-driven financial applications and make
-            informed investment decisions.
+            Our mission at <span className="font-semibold">Finqual</span> is to democratize access to fundamental financial data.
+            We provide high-quality, reliable financial statements and key ratios to developers, analysts, and researchers—without
+            charging the exorbitant fees typical of traditional providers like Bloomberg and other premium APIs. We believe
+            everyone should have the tools to build data-driven financial applications and make informed investment decisions.
+
+            <br />
+            <br />
+
+            If you have any questions, please email <span className="font-medium">finqual.app@gmail.com</span>.
           </p>
         </div>
       </div>
@@ -340,11 +350,8 @@ function PricingPage() {
     <ContentWrapper>
       <div className="max-w-6xl mx-auto text-center space-y-12">
         <h1 className="text-3xl font-semibold text-white">Pricing Plans</h1>
-        <p className="text-slate-300">
-          The Pro plan helps cover infrastructure costs and allows us to continuously improve the Finqual API.
-        </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
           {PRICING_TIERS.map((tier) => (
             <div
               key={tier.name}
@@ -769,6 +776,7 @@ function SuccessPage() {
         <h1 className="text-3xl font-semibold text-white mb-3">Payment successful</h1>
         <p className="text-slate-300 mb-8">
           Thanks for subscribing. Your Pro API key will be generated automatically and emailed to you shortly.
+          If there are any issues, please email finqual.app@gmail.com
         </p>
 
         <div className="flex flex-col sm:flex-row justify-center gap-4">
