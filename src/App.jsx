@@ -41,13 +41,13 @@ const PRICING_TIERS = [
   {
     name: 'Free',
     price: '$0.00/mo',
-    features: ['Up to 300 API calls/month', '10 requests/minute', 'Past 5 years of data', 'Basic financial endpoints'],
+    features: ['Up to 100 API calls/month', '5 requests/minute', 'Past 3 years of data', 'Basic financial endpoints'],
     popular: false
   },
   {
     name: 'Pro',
-    price: '$5.99/mo',
-    features: ['Up to 5000 API calls/month', '60 requests/minute', 'Past 20 years of data', 'All financial endpoints'],
+    price: '$8.99/mo',
+    features: ['Up to 1000 API calls/month', '30 requests/minute', 'Past 10 years of data', 'All financial endpoints'],
     popular: true
   }
 ];
@@ -151,11 +151,13 @@ const DOCS_ENDPOINTS = [
   "ticker": "AAPL",
   "financials": {
     "2025": {
-      "grossMargin": 0.4686,
-      "operatingMargin": 0.3194,
-      "netMargin": 0.2689,
-      "roe": 0.152,
-      "roa": 0.089
+      "sg&aRatio": 6.63,
+      "r&dRatio": 8.30,
+      "operatingMargin": 31.97,
+      "grossMargin": 46.91,
+      "roa": 13.18,
+      "roe": 151.91,
+      "roic": 54.98,
     }
   }
 }`
@@ -169,8 +171,9 @@ const DOCS_ENDPOINTS = [
   "ticker": "AAPL",
   "financials": {
     "2025": {
-      "currentRatio": 1.2,
-      "quickRatio": 0.9
+      "currentRatio": 0.89,
+      "quickRatio": 0.85,
+      "debt-to-equityRatio": 3.87,
     }
   }
 }`
@@ -217,18 +220,44 @@ function Navbar() {
 
 function Footer() {
   return (
-    <footer className="bg-slate-950 text-slate-400 text-sm py-6 mt-12 border-t border-slate-800 flex justify-between items-center px-6">
-      <p>© {new Date().getFullYear()} Finqual. All rights reserved.</p>
-      <div className="space-x-4">
-        <Link to="/" className="hover:text-white transition">
-          Home
-        </Link>
-        <Link to="/docs" className="hover:text-white transition">
-          Docs
-        </Link>
-        <Link to="/pricing" className="hover:text-white transition">
-          Pricing
-        </Link>
+    <footer className="bg-slate-950 text-slate-400 text-sm py-6 mt-12 border-t border-slate-800 px-6">
+      <div className="flex items-center justify-between">
+        {/* Left */}
+        <p>© {new Date().getFullYear()} Finqual. All rights reserved.</p>
+
+        {/* Center */}
+        <div className="flex items-center gap-2 text-slate-500">
+          {/* Email icon */}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M3 8l9 6 9-6M4 6h16a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2z"
+            />
+          </svg>
+
+          <span>finqual.app@gmail.com</span>
+        </div>
+
+        {/* Right */}
+        <div className="space-x-4">
+          <Link to="/" className="hover:text-white transition">
+            Home
+          </Link>
+          <Link to="/docs" className="hover:text-white transition">
+            Docs
+          </Link>
+          <Link to="/pricing" className="hover:text-white transition">
+            Pricing
+          </Link>
+        </div>
       </div>
     </footer>
   );
