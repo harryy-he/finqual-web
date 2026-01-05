@@ -1,0 +1,778 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { BrowserRouter as Router, Route, Routes, Link, useLocation, useNavigate } from 'react-router-dom';
+
+// ---------- Shared data & helpers ----------
+const toId = (path) => path.replace(/^\//, '');
+
+const HOME_FEATURES = [
+  {
+    title: 'Coverage',
+    subtitle: 'Thousands of Tickers',
+    description: 'Public companies across major US exchanges with standardized financials.',
+    icon: (
+      <svg className="w-10 h-10 text-blue-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeWidth="1.5" d="M3 16h4v4H3v-4zm6-8h4v12h-4V8zm6-4h4v16h-4V4z" />
+      </svg>
+    )
+  },
+  {
+    title: 'History',
+    subtitle: '20+ Years of Data',
+    description: 'Long-term historical coverage for backtesting, research, and analysis.',
+    icon: (
+      <svg className="w-10 h-10 text-blue-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeWidth="2" d="M3 17l6-6 4 4 8-8" />
+      </svg>
+    )
+  },
+  {
+    title: 'Frequency',
+    subtitle: 'Annual & Quarterly',
+    description: 'Access both annual and quarterly financial statements and ratios.',
+    icon: (
+      <svg className="w-10 h-10 text-blue-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeWidth="2" d="M4 12h2v6H4v-6zm6-4h2v10h-2V8zm6 2h2v8h-2v-8z" />
+      </svg>
+    )
+  }
+];
+
+const PRICING_TIERS = [
+  {
+    name: 'Free',
+    price: '$0.00/mo',
+    features: ['Up to 300 API calls/month', '10 requests/minute', 'Past 5 years of data', 'Basic financial endpoints'],
+    popular: false
+  },
+  {
+    name: 'Pro',
+    price: '$5.99/mo',
+    features: ['Up to 5000 API calls/month', '60 requests/minute', 'Past 20 years of data', 'All financial endpoints'],
+    popular: true
+  }
+];
+
+const DOCS_PARAMS = [
+  { name: 'ticker', type: 'string', desc: 'Ticker symbol of the company (e.g. AAPL)' },
+  { name: 'start', type: 'number', desc: 'Starting fiscal year' },
+  { name: 'end', type: 'number', desc: 'Ending fiscal year' },
+  { name: 'quarter', type: 'boolean', desc: 'Return quarterly data instead of annual' },
+  { name: 'api_key', type: 'string', desc: 'Your Finqual API authentication key' }
+];
+
+const DOCS_ENDPOINTS = [
+  {
+    path: '/income-statement',
+    description: 'Retrieve annual or quarterly income statements for a given ticker.',
+    exampleUrl:
+      'https://finqual.leapcell.app/income-statement?ticker=AAPL&start=2020&end=2025&quarter=false&api_key=YOUR_API_KEY',
+    exampleOutput: `{
+  "ticker": "AAPL",
+  "financials": {
+    "2025": {
+      "totalRevenue": 416161000000,
+      "costOfRevenue": 220960000000,
+      "grossProfit": 195201000000,
+      "sellingGeneralAndAdministration": 27601000000,
+      "researchAndDevelopment": 34550000000,
+      "otherOperatingIncomeExpense": 0,
+      "operatingIncome": 133050000000,
+      "interestExpense": 416161000000,
+      "otherNonOperatingIncomeExpense": 415840000000,
+      "pretaxIncome": 132729000000,
+      "taxProvision": 20719000000,
+      "netIncome": 112010000000
+    }
+  }
+}`
+  },
+  {
+    path: '/balance-sheet',
+    description: 'Access company balance sheet data including assets, liabilities, and equity.',
+    exampleUrl:
+      'https://finqual.leapcell.app/balance-sheet?ticker=AAPL&start=2020&end=2025&quarter=false&api_key=YOUR_API_KEY',
+    exampleOutput: `{
+  "ticker": "AAPL",
+  "financials": {
+    "2025": {
+      "totalAssets": 359241000000,
+      "currentAssets": 147957000000,
+      "otherShortTermInvestments": 18763000000,
+      "receivables": 108891000000,
+      "inventory": 5718000000,
+      "otherCurrentAssets": 14585000000,
+      "totalNonCurrentAssets": 211284000000,
+      "netPpe": 49834000000,
+      "goodwill": 0,
+      "investmentsAndAdvances": 77723000000,
+      "otherNon-currentAssets": 0,
+      "totalLiabilitiesNetMinorityInterest": 285508000000,
+      "currentLiabilities": 165631000000,
+      "accountsPayable": 69860000000,
+      "currentDebt": 12393000000,
+      "currentCapitalLeaseObligation": 1579000000,
+      "otherCurrentLiabilities": 66387000000,
+      "totalNonCurrentLiabilitiesNetMinorityInterest": 119877000000,
+      "longTermDebt": 90678000000,
+      "longTermCapitalLeaseObligation": 10911000000,
+      "otherNon-currentLiabilities": 0,
+      "stockholdersEquity": 73733000000,
+      "capitalStock": 0,
+      "retainedEarnings": -14264000000,
+      "sharesOutstanding": 14776353000
+    }
+  }
+}`
+  },
+  {
+    path: '/cash-flow-statement',
+    description: 'Retrieve operating, investing, and financing cash flow data.',
+    exampleUrl:
+      'https://finqual.leapcell.app/cash-flow-statement?ticker=AAPL&start=2020&end=2025&quarter=false&api_key=YOUR_API_KEY',
+    exampleOutput: `{
+  "ticker": "AAPL",
+  "financials": {
+    "2025": {
+      "operatingCashFlow": 111482000000,
+      "depreciationAndAmortization": 11698000000,
+      "investingCashFlow": 15195000000,
+      "financingCashFlow": -120686000000,
+      "endCashPosition": 35934000000
+    }
+  }
+}`
+  },
+  {
+    path: '/profitability-ratios',
+    description: 'Evaluate margins and returns including ROE, ROA, and gross margin.',
+    exampleUrl:
+      'https://finqual.leapcell.app/profitability-ratios?ticker=AAPL&start=2020&end=2025&quarter=false&api_key=YOUR_API_KEY',
+    exampleOutput: `{
+  "ticker": "AAPL",
+  "financials": {
+    "2025": {
+      "grossMargin": 0.4686,
+      "operatingMargin": 0.3194,
+      "netMargin": 0.2689,
+      "roe": 0.152,
+      "roa": 0.089
+    }
+  }
+}`
+  },
+  {
+    path: '/liquidity-ratios',
+    description: 'Analyze short-term financial health using liquidity ratios.',
+    exampleUrl:
+      'https://finqual.leapcell.app/liquidity-ratios?ticker=AAPL&start=2020&end=2025&quarter=false&api_key=YOUR_API_KEY',
+    exampleOutput: `{
+  "ticker": "AAPL",
+  "financials": {
+    "2025": {
+      "currentRatio": 1.2,
+      "quickRatio": 0.9
+    }
+  }
+}`
+  }
+];
+
+// ---------- Shared Components ----------
+function LogoMark() {
+  return (
+    <div className="flex items-end space-x-1" aria-hidden="true">
+      <div className="w-1 h-3 bg-white rounded-sm" />
+      <div className="w-1 h-5 bg-white rounded-sm" />
+      <div className="w-1 h-4 bg-white rounded-sm" />
+    </div>
+  );
+}
+
+function Navbar() {
+  return (
+    <nav className="bg-slate-950 text-white p-4 flex justify-between items-center font-sans shadow-lg">
+      <div className="flex items-center space-x-3">
+        <Link to="/" className="flex items-center space-x-3">
+          <LogoMark />
+          <div className="text-xl font-semibold tracking-tight text-white">Finqual</div>
+        </Link>
+      </div>
+      <div className="flex justify-center items-center space-x-6 text-white font-medium text-base">
+        <Link to="/" className="hover:text-blue-400 transition px-2">
+          Home
+        </Link>
+        <span className="border-l border-slate-700 h-5" />
+        <Link to="/docs" className="hover:text-blue-400 transition px-2">
+          Docs
+        </Link>
+        <span className="border-l border-slate-700 h-5" />
+        <Link to="/pricing" className="hover:text-blue-400 transition px-2">
+          Pricing
+        </Link>
+      </div>
+      <div className="w-12" />
+    </nav>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="bg-slate-950 text-slate-400 text-sm py-6 mt-12 border-t border-slate-800 flex justify-between items-center px-6">
+      <p>© {new Date().getFullYear()} Finqual. All rights reserved.</p>
+      <div className="space-x-4">
+        <Link to="/" className="hover:text-white transition">
+          Home
+        </Link>
+        <Link to="/docs" className="hover:text-white transition">
+          Docs
+        </Link>
+        <Link to="/pricing" className="hover:text-white transition">
+          Pricing
+        </Link>
+      </div>
+    </footer>
+  );
+}
+
+function ContentWrapper({ children }) {
+  return (
+    <div className="bg-slate-950 min-h-screen flex flex-col">
+      <div className="border-b border-slate-800" />
+      <div className="flex-grow px-6 md:px-12 py-12 md:py-20 text-white">{children}</div>
+      <Footer />
+    </div>
+  );
+}
+
+// ---------- Pages ----------
+function LandingPage() {
+  return (
+    <ContentWrapper>
+      <div className="max-w-5xl mx-auto text-center space-y-20">
+        <div>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-6">Finqual</h1>
+          <p className="text-lg md:text-xl text-white mb-8">
+            Institutional-grade financial data API covering income statements, balance sheets, cash flows, and key ratios
+            — built for developers and quantitative teams. Over <span className="font-semibold">5000+ tickers</span>{' '}
+            supported, with historical data spanning <span className="font-semibold">20+ years</span> including quarterly
+            reports.
+          </p>
+          <div className="flex flex-col md:flex-row justify-center gap-6">
+            <Link
+              to="/register?tier=free"
+              className="bg-blue-500 text-white px-7 py-3 rounded-md font-medium hover:bg-blue-600 transition"
+            >
+              Get Started for Free
+            </Link>
+            <Link
+              to="/docs"
+              className="bg-slate-900 border border-slate-800 text-white px-7 py-3 rounded-md font-medium hover:bg-slate-800 transition"
+            >
+              Read API Documentation
+            </Link>
+          </div>
+        </div>
+
+        <div className="border-t border-slate-800 my-16" />
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-left">
+          {HOME_FEATURES.map((feature) => (
+            <div
+              key={feature.title}
+              className="bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col items-start"
+            >
+              {feature.icon}
+              <h3 className="text-lg font-semibold text-white mb-1">{feature.title}</h3>
+              <h4 className="text-blue-400 font-semibold mb-2">{feature.subtitle}</h4>
+              <p className="text-slate-300 text-sm">{feature.description}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="border-t border-slate-800 my-16" />
+
+        <div>
+          <h2 className="text-2xl font-semibold text-white mb-4">About Finqual</h2>
+          <p className="text-white text-lg leading-relaxed">
+            Our mission at <span className="font-semibold">Finqual</span> is to democratize access to fundamental
+            financial data. We aim to provide high-quality, reliable financial statements and key ratios to developers,
+            analysts, and researchers without charging exorbitant fees like traditional providers such as Bloomberg or
+            other premium APIs. Everyone should have the tools to build data-driven financial applications and make
+            informed investment decisions.
+          </p>
+        </div>
+      </div>
+    </ContentWrapper>
+  );
+}
+
+function PricingPage() {
+  return (
+    <ContentWrapper>
+      <div className="max-w-6xl mx-auto text-center space-y-12">
+        <h1 className="text-3xl font-semibold text-white">Pricing Plans</h1>
+        <p className="text-slate-300">
+          The Pro plan helps cover infrastructure costs and allows us to continuously improve the Finqual API.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+          {PRICING_TIERS.map((tier) => (
+            <div
+              key={tier.name}
+              className={`relative bg-slate-900 border ${
+                tier.popular ? 'border-blue-500 shadow-xl' : 'border-slate-800'
+              } rounded-2xl p-8 text-left`}
+            >
+              {tier.popular && (
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                  Recommended
+                </div>
+              )}
+
+              <h2 className="text-2xl font-semibold text-white mb-2">{tier.name}</h2>
+              <p className="text-3xl font-bold text-blue-400 mb-4">{tier.price}</p>
+              <div className="border-t border-slate-800 mb-4" />
+
+              <ul className="text-slate-300 space-y-2 mb-6">
+                {tier.features.map((f) => (
+                  <li key={f} className="flex items-center gap-2">
+                    <svg className="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeWidth="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                to={`/register?tier=${tier.name.toLowerCase()}`}
+                className="block w-full text-center px-6 py-3 rounded-md bg-slate-800 hover:bg-slate-700 text-white font-medium transition"
+              >
+                Get Started
+              </Link>
+            </div>
+          ))}
+        </div>
+      </div>
+    </ContentWrapper>
+  );
+}
+
+function DocsPage() {
+  const groups = useMemo(
+    () => [
+      {
+        title: 'Financial statements',
+        items: DOCS_ENDPOINTS.filter((e) => ['/income-statement', '/balance-sheet', '/cash-flow-statement'].includes(e.path))
+      },
+      {
+        title: 'Financial ratios',
+        items: DOCS_ENDPOINTS.filter((e) => ['/profitability-ratios', '/liquidity-ratios'].includes(e.path))
+      }
+    ],
+    []
+  );
+
+  const [query, setQuery] = useState('');
+  const filteredGroups = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return groups;
+    return groups
+      .map((g) => ({
+        ...g,
+        items: g.items.filter((i) => i.path.toLowerCase().includes(q) || i.description.toLowerCase().includes(q))
+      }))
+      .filter((g) => g.items.length > 0);
+  }, [groups, query]);
+
+  const [activeId, setActiveId] = useState(toId(DOCS_ENDPOINTS[0]?.path || '/income-statement'));
+  const ignoreObserverRef = useRef(false);
+  const ignoreTimerRef = useRef(null);
+
+  const scrollTo = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    setActiveId(id);
+
+    ignoreObserverRef.current = true;
+    if (ignoreTimerRef.current) window.clearTimeout(ignoreTimerRef.current);
+
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.history.replaceState(null, '', `#${id}`);
+
+    ignoreTimerRef.current = window.setTimeout(() => {
+      ignoreObserverRef.current = false;
+    }, 600);
+  };
+
+  useEffect(() => {
+    const hash = window.location.hash.replace('#', '');
+    if (hash) setActiveId(hash);
+
+    const els = DOCS_ENDPOINTS.map((e) => document.getElementById(toId(e.path))).filter(Boolean);
+    if (els.length === 0) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (ignoreObserverRef.current) return;
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => (a.boundingClientRect.top ?? 0) - (b.boundingClientRect.top ?? 0));
+        if (visible[0]?.target?.id) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: '-20% 0px -70% 0px', threshold: [0, 0.1, 0.25] }
+    );
+
+    els.forEach((el) => obs.observe(el));
+
+    return () => {
+      obs.disconnect();
+      if (ignoreTimerRef.current) window.clearTimeout(ignoreTimerRef.current);
+    };
+  }, []);
+
+  const ParamsTable = () => (
+    <div className="mb-6">
+      <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">Parameters</p>
+      <table className="w-full text-left text-slate-300 text-sm">
+        <thead>
+          <tr className="text-slate-400">
+            <th className="py-2 font-medium">Parameter</th>
+            <th className="py-2 font-medium">Type</th>
+            <th className="py-2 font-medium">Description</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-800">
+          {DOCS_PARAMS.map((p) => (
+            <tr key={p.name}>
+              <td className="py-3 font-mono text-blue-400">{p.name}</td>
+              <td className="py-3">
+                <span className="px-2 py-0.5 rounded bg-slate-800 text-xs">{p.type}</span>
+              </td>
+              <td className="py-3">{p.desc}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+
+  return (
+    <ContentWrapper>
+      <div className="max-w-6xl mx-auto">
+        <h1 className="text-3xl font-semibold text-white mb-2">API Documentation</h1>
+        <p className="text-slate-300 mb-10 max-w-3xl">
+          Access Finqual’s financial endpoints, including income statements, balance sheets, cash flows, and key ratios.
+          Use the sidebar to jump between sections quickly.
+        </p>
+
+        <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-10">
+          <aside className="hidden lg:block">
+            <div className="sticky top-24">
+              <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
+                <div className="text-sm font-semibold text-white mb-3">On this page</div>
+                <div className="mb-4">
+                  <input
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search endpoints…"
+                    className="w-full rounded-md bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                  />
+                </div>
+
+                <nav className="space-y-4">
+                  {filteredGroups.map((g) => (
+                    <div key={g.title}>
+                      <div className="text-xs uppercase tracking-wide text-slate-500 mb-2">{g.title}</div>
+                      <div className="space-y-1">
+                        {g.items.map((item) => {
+                          const id = toId(item.path);
+                          const active = id === activeId;
+                          return (
+                            <button
+                              key={item.path}
+                              type="button"
+                              onClick={() => scrollTo(id)}
+                              className={`w-full text-left px-2 py-1.5 rounded-md text-sm transition ${
+                                active
+                                  ? 'bg-blue-500/10 text-blue-300 border border-blue-500/30'
+                                  : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                              }`}
+                            >
+                              {item.path}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </nav>
+              </div>
+            </div>
+          </aside>
+
+          <div className="space-y-6">
+            {DOCS_ENDPOINTS.map((ep) => {
+              const id = toId(ep.path);
+              return (
+                <div id={id} key={ep.path} className="scroll-mt-28 bg-slate-900 border border-slate-800 rounded-xl p-6">
+                  <h2 className="text-xl font-semibold text-blue-400 mb-2">{ep.path}</h2>
+                  <div className="border-b border-slate-800 mb-4" />
+                  <p className="text-slate-400 mb-4">{ep.description}</p>
+
+                  <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">Example request</p>
+                  <a
+                    href={ep.exampleUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block bg-slate-950 border border-slate-800 text-blue-300 hover:text-blue-200 text-sm font-mono rounded-md px-4 py-2 mb-4 transition"
+                  >
+                    {ep.exampleUrl}
+                  </a>
+
+                  <div className="border-t border-slate-800 my-6" />
+
+                  <ParamsTable />
+
+                  <div className="border-t border-slate-800 my-6" />
+
+                  <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">Example output</p>
+                  <pre className="bg-slate-950 border border-slate-800 p-4 rounded-md font-mono text-sm text-slate-200 overflow-x-auto">
+                    {ep.exampleOutput}
+                  </pre>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </ContentWrapper>
+  );
+}
+
+function RegisterPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const tier = useMemo(() => {
+    const params = new URLSearchParams(location.search);
+    const t = (params.get('tier') || 'free').toLowerCase();
+    return t === 'pro' ? 'pro' : 'free';
+  }, [location.search]);
+
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState('idle'); // idle | loading | success | error
+  const [errorMsg, setErrorMsg] = useState('');
+
+  // API key generation handled by backend and emailed to user
+  const FREE_ENDPOINT = 'http://finqual.leapcell.app/internal/get-free-api';
+  const PRO_CHECKOUT_ENDPOINT = 'https://finqual.leapcell.app/start-checkout';
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    setErrorMsg('');
+
+    const cleanEmail = email.trim();
+    const emailOk = !!cleanEmail && cleanEmail.includes('@') && cleanEmail.includes('.') && cleanEmail.length <= 254;
+    if (!emailOk) {
+      setStatus('error');
+      setErrorMsg('Please enter a valid email address.');
+      return;
+    }
+
+    setStatus('loading');
+
+    if (tier === 'free') {
+      // Free tier: fire-and-forget (CORS can block reads). Backend emails the key.
+      try {
+        await fetch(FREE_ENDPOINT + '?to_email=' + encodeURIComponent(cleanEmail), {
+          method: 'POST',
+          cache: 'no-store',
+          mode: 'no-cors'
+        });
+      } catch {
+        // Ignore; request may still reach the server.
+      }
+      setStatus('success');
+      return;
+    }
+
+    // Pro tier: start Stripe checkout and redirect the user to the returned URL.
+    try {
+      const res = await fetch(PRO_CHECKOUT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email: cleanEmail, tier: 'pro' })
+      });
+
+      if (!res.ok) {
+        const body = await res.text().catch(() => '');
+        const suffix = body ? ': ' + body.slice(0, 120) : '';
+        throw new Error('Checkout request failed (' + res.status + ')' + suffix);
+      }
+
+      const text = await res.text();
+      let checkoutUrl = '';
+
+      // Accept either JSON ({ url: "..." }) or plain-text URL.
+      try {
+        const parsed = JSON.parse(text);
+        checkoutUrl =
+          parsed?.url ||
+          parsed?.checkout_url ||
+          parsed?.checkoutUrl ||
+          parsed?.data?.url ||
+          parsed?.data?.checkout_url ||
+          '';
+      } catch {
+        checkoutUrl = (text || '').trim();
+      }
+
+      const urlOk = !!checkoutUrl && (checkoutUrl.startsWith('https://') || checkoutUrl.startsWith('http://'));
+      if (!urlOk) {
+        throw new Error('Checkout URL not returned by server.');
+      }
+
+      // Open Stripe Checkout in a new tab
+      window.open(checkoutUrl, '_blank', 'noopener,noreferrer');
+    } catch (err) {
+      // IMPORTANT: don't swallow errors; otherwise redirect failures look like nothing happened.
+      setStatus('error');
+      setErrorMsg(err?.message || 'Unable to start checkout.');
+    }
+  };
+
+  return (
+    <ContentWrapper>
+      <div className="max-w-3xl mx-auto">
+        <div className="flex items-center justify-between mb-8">
+          <div>
+            <h1 className="text-3xl font-semibold text-white">Get your API key</h1>
+            <p className="text-slate-300 mt-2">
+              Enter your email to {tier === 'pro' ? 'subscribe to Pro' : 'generate a Free'} API key.
+            </p>
+          </div>
+          <span
+            className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold border ${
+              tier === 'pro'
+                ? 'bg-blue-500/10 text-blue-300 border-blue-500/30'
+                : 'bg-slate-800/60 text-slate-200 border-slate-700'
+            }`}
+          >
+            {tier === 'pro' ? 'Pro' : 'Free'}
+          </span>
+        </div>
+
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <form onSubmit={onSubmit} className="space-y-5">
+            <div>
+              <label className="block text-sm font-medium text-white mb-2">Email address</label>
+              <input
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                type="email"
+                placeholder="you@company.com"
+                className="w-full rounded-md bg-slate-950 border border-slate-800 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+              />
+              <p className="text-xs text-slate-500 mt-2">
+                {tier === 'pro'
+                  ? 'We’ll use this email for your subscription and to deliver your Pro API key.'
+                  : 'We use your email to identify your API key and usage tier.'}
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button
+                type="submit"
+                disabled={status === 'loading'}
+                className="inline-flex items-center justify-center px-5 py-3 rounded-md bg-blue-500 hover:bg-blue-600 disabled:opacity-60 disabled:cursor-not-allowed text-white font-medium transition"
+              >
+                {status === 'loading'
+                  ? tier === 'pro'
+                    ? 'Redirecting…'
+                    : 'Generating…'
+                  : tier === 'pro'
+                    ? 'Pay with Stripe'
+                    : 'Generate API key'}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigate('/pricing')}
+                className="inline-flex items-center justify-center px-5 py-3 rounded-md bg-slate-800 hover:bg-slate-700 text-white font-medium transition"
+              >
+                View pricing
+              </button>
+            </div>
+
+            {status === 'error' && (
+              <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-4 text-sm text-red-200">
+                {errorMsg || 'Something went wrong. Please try again.'}
+              </div>
+            )}
+
+            {status === 'success' && (
+              <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4">
+                <div className="text-emerald-200 font-semibold mb-2">Success</div>
+                <p className="text-slate-200 text-sm">
+                  Your API key has been generated and emailed to <span className="font-semibold">{email}</span>.
+                </p>
+              </div>
+            )}
+
+            {status === 'loading' && tier === 'pro' && (
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 text-sm text-blue-200">
+                Redirecting you to checkout…
+              </div>
+            )}
+          </form>
+        </div>
+      </div>
+    </ContentWrapper>
+  );
+}
+
+function SuccessPage() {
+  return (
+    <ContentWrapper>
+      <div className="max-w-3xl mx-auto text-center">
+        <h1 className="text-3xl font-semibold text-white mb-3">Payment successful</h1>
+        <p className="text-slate-300 mb-8">
+          Thanks for subscribing. Your Pro API key will be generated automatically and emailed to you shortly.
+        </p>
+
+        <div className="flex flex-col sm:flex-row justify-center gap-4">
+          <Link
+            to="/docs"
+            className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-blue-500 hover:bg-blue-600 text-white font-medium transition"
+          >
+            View documentation
+          </Link>
+
+          <Link
+            to="/pricing"
+            className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-slate-800 hover:bg-slate-700 text-white font-medium transition"
+          >
+            Back to pricing
+          </Link>
+        </div>
+      </div>
+    </ContentWrapper>
+  );
+}
+
+export default function App() {
+  return (
+    <Router>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/docs" element={<DocsPage />} />
+        <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/success" element={<SuccessPage />} />
+      </Routes>
+    </Router>
+  );
+}
