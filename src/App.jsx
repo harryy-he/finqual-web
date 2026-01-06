@@ -333,12 +333,13 @@ function LandingPage() {
             We provide high-quality, reliable financial statements and key ratios to developers, analysts, and researchers—without
             charging the exorbitant fees typical of traditional providers like Bloomberg and other premium APIs. We believe
             everyone should have the tools to build data-driven financial applications and make informed investment decisions.
-            
+
             <br />
             <br />
 
-            Our data pipeline is built on finqual, a source-available library that I developed specifically for parsing and normalizing SEC filings - 
-            no third-parties, no external sources just thousands of mappings and tailor-made rules to parse SEC data in the best way.
+            Our datasets are generated through an internally developed data processing pipeline that parses and normalizes public
+            SEC filings into consistent, historically comparable financials. This pipeline is maintained by our team and used
+            exclusively to produce the proprietary datasets delivered through our API.
 
             <br />
             <br />
