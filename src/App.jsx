@@ -337,7 +337,8 @@ function LandingPage() {
             <br />
             <br />
 
-            Our data pipeline is built on finqual, a source-available library that I developed specifically for parsing and normalizing SEC filings.
+            Our data pipeline is built on finqual, a source-available library that I developed specifically for parsing and normalizing SEC filings - 
+            no third-parties, no external sources just thousands of mappings and tailor-made rules to parse SEC data in the best way.
 
             <br />
             <br />
