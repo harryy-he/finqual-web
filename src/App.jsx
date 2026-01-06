@@ -18,7 +18,7 @@ const HOME_FEATURES = [
   {
     title: 'History',
     subtitle: '20+ Years of Data',
-    description: 'Long-term historical coverage for backtesting, research, and analysis.',
+    description: 'Normalised and consistent long-term historical data coverage for backtesting, research, and analysis.',
     icon: (
       <svg className="w-10 h-10 text-blue-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeWidth="2" d="M3 17l6-6 4 4 8-8" />
