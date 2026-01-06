@@ -334,6 +334,9 @@ function LandingPage() {
             charging the exorbitant fees typical of traditional providers like Bloomberg and other premium APIs. We believe
             everyone should have the tools to build data-driven financial applications and make informed investment decisions.
             
+            <br />
+            <br />
+
             Our data is sourced directly from the SEC using my own proprietary software, alongside thousands of custom mappings and 
             rule-based formulas. Our data is updated on a real-time basis so you can be certain that the latest data is available.
 
