@@ -783,8 +783,8 @@ function SuccessPage() {
       <div className="max-w-3xl mx-auto text-center">
         <h1 className="text-3xl font-semibold text-white mb-3">Payment successful</h1>
         <p className="text-slate-300 mb-8">
-          Thanks for subscribing. Your Pro API key will be generated automatically and emailed to you shortly.
-          If there are any issues, please email finqual.app@gmail.com
+          Thanks for subscribing! Your API key will be generated automatically and emailed to you shortly.
+          If there are any issues, please do not hesitate to email me at finqual.app@gmail.com
         </p>
 
         <div className="flex flex-col sm:flex-row justify-center gap-4">
