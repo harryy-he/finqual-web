@@ -337,8 +337,7 @@ function LandingPage() {
             <br />
             <br />
 
-            Our data is sourced directly from the SEC using my own proprietary software, alongside thousands of custom mappings and 
-            rule-based formulas. Our data is updated on a real-time basis so you can be certain that the latest data is available.
+            Our data pipeline is built on finqual, a source-available library that I developed specifically for parsing and normalizing SEC filings.
 
             <br />
             <br />
