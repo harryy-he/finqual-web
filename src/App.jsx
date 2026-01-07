@@ -287,7 +287,7 @@ function LandingPage() {
         <div>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-6">Finqual</h1>
           <p className="text-lg md:text-xl text-white mb-8">
-            Institutional-grade financial data API covering income statements, balance sheets, cash flows, and key ratios
+            Financial data API covering income statements, balance sheets, cash flows, and key ratios
             — built for developers and quantitative teams. Over <span className="font-semibold">5000+ tickers</span>{' '}
             supported, with historical data spanning <span className="font-semibold">20+ years</span> including quarterly
             reports.
