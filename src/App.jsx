@@ -1123,7 +1123,7 @@ export default function App() {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/success" element={<SuccessPage />} />
         <Route path="/terms" element={<TermsPage />} />
-        <Route path="/pri" element={<PrivacyPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
       </Routes>
       <Analytics />
     </Router>
