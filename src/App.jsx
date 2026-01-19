@@ -42,19 +42,19 @@ const PRICING_TIERS = [
   {
     name: 'Free',
     price: '$0.00/mo',
-    features: ['100 API calls/day', '5 requests/minute', 'Past 3 years of data', 'Core financial statements'],
+    features: ['1000 API calls/day', '10 requests/minute', 'Past 10 years of data', 'Core financial statements'],
     popular: false
   },
   {
     name: 'Basic',
     price: '$4.99/mo',
-    features: ['500 API calls/day', '10 requests/minute', 'Past 10 years of data', 'All financial endpoints'],
+    features: ['5000 API calls/day', '50 requests/minute', 'Past 15 years of data', 'All financial endpoints'],
     popular: true
   },
   {
     name: 'Pro',
     price: '$9.99/mo',
-    features: ['1000 API calls/day', '30 requests/minute', 'Past 20 years of data', 'All financial endpoints'],
+    features: ['10000 API calls/day', '100 requests/minute', 'Past 20 years of data', 'All financial endpoints'],
     popular: false
   }
 ];
@@ -342,7 +342,7 @@ function LandingPage() {
           <h2 className="text-2xl font-semibold text-white mb-4">About Finqual</h2>
           <p className="text-white text-lg leading-relaxed">
             Our mission at <span className="font-semibold">Finqual</span> is to democratize access to fundamental financial data.
-            We provide high-quality, reliable financial statements and key ratios to developers, analysts, and researchers—without
+            Our aim is to provide high-quality, reliable financial statements and key ratios to developers, analysts, and researchers—without
             charging the exorbitant fees typical of traditional providers like Bloomberg and other premium APIs. We believe
             everyone should have the tools to build data-driven financial applications and make informed investment decisions.
 
@@ -356,7 +356,7 @@ function LandingPage() {
             <br />
             <br />
 
-            If you have any questions, please email <span className="font-medium">finqual.app@gmail.com</span>.
+            If you have any questions or wish to join the project, please email <span className="font-medium">finqual.app@gmail.com</span>.
           </p>
         </div>
       </div>
