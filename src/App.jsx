@@ -301,7 +301,7 @@ function LandingPage() {
           <p className="text-lg md:text-xl text-white mb-8">
             Financial data API covering income statements, balance sheets, cash flows, and key ratios
             — built for developers and quantitative teams. Over <span className="font-semibold">5000+ tickers</span>{' '}
-            supported, with historical data spanning <span className="font-semibold">20+ years</span> including quarterly
+            supported, with historical data that is normalised, spanning <span className="font-semibold">20+ years</span> including quarterly
             reports.
           </p>
           <div className="flex flex-col md:flex-row justify-center gap-6">
