@@ -42,19 +42,19 @@ const PRICING_TIERS = [
   {
     name: 'Free',
     price: '$0.00/mo',
-    features: ['1000 API calls/day', '10 requests/minute', 'Past 10 years of data', 'Core financial statements'],
+    features: ['1,000 API calls/day', '10 requests/minute', 'Past 10 years of data', 'Core financial statements'],
     popular: false
   },
   {
     name: 'Basic',
     price: '$4.99/mo',
-    features: ['5000 API calls/day', '50 requests/minute', 'Past 15 years of data', 'All financial endpoints'],
+    features: ['5,000 API calls/day', '50 requests/minute', 'Past 15 years of data', 'All financial endpoints'],
     popular: true
   },
   {
     name: 'Pro',
     price: '$9.99/mo',
-    features: ['10000 API calls/day', '100 requests/minute', 'Past 20 years of data', 'All financial endpoints'],
+    features: ['10,000 API calls/day', '100 requests/minute', 'Past 20 years of data', 'All financial endpoints'],
     popular: false
   }
 ];
