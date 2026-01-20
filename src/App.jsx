@@ -622,9 +622,10 @@ function DocsPage() {
                           const id = toId(item.path);
                           const active = id === activeId;
                           return (
-                            <Link
+                            <button
                               key={item.path}
-                              to={`/docs${item.path}`}
+                              type="button"
+                              onClick={() => scrollTo(id)}
                               className={`block w-full text-left px-2 py-1.5 rounded-md text-sm transition ${
                                 active
                                   ? "bg-blue-500/10 text-blue-300 border border-blue-500/30"
@@ -632,7 +633,7 @@ function DocsPage() {
                               }`}
                             >
                               {item.path}
-                            </Link>
+                            </button>
                           );
                         })}
                       </div>
