@@ -1,18 +1,13 @@
-import { ViteSSG } from "vite-plugin-ssg";
-import Root from "./Root.jsx";
-import "./index.css";
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { HelmetProvider } from "react-helmet-async";
+import App from './App.jsx'
+import './index.css'
 
-export const createApp = ViteSSG(Root, {
-  routes: [
-    "/",
-    "/docs",
-    "/pricing",
-    "/terms",
-    "/privacy",
-    "/docs/income-statement",
-    "/docs/balance-sheet",
-    "/docs/cash-flow-statement",
-    "/docs/profitability-ratios",
-    "/docs/liquidity-ratios"
-  ]
-});
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <HelmetProvider>
+      <App />
+    </HelmetProvider>
+  </React.StrictMode>
+);
