@@ -656,6 +656,13 @@ function DocsPage() {
           </div>
         </div>
       </div>
+        <nav className="sr-only" aria-hidden="true">
+          {DOCS_ENDPOINTS.map((ep) => (
+            <Link key={ep.path} to={`/docs${ep.path}`} tabIndex={-1}>
+              {ep.path} API documentation
+            </Link>
+          ))}
+        </nav>
     </ContentWrapper>
   );
 }
