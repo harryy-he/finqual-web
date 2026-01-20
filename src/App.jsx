@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BrowserRouter as Router, Route, Routes, Link, useLocation, useNavigate } from 'react-router-dom';
+import { Helmet } from "react-helmet-async";
 import { Analytics } from '@vercel/analytics/react';
 
 // ---------- Shared data & helpers ----------
@@ -295,6 +296,31 @@ function ContentWrapper({ children }) {
 function LandingPage() {
   return (
     <ContentWrapper>
+      <Helmet>
+        <title>Free Financial Fundamentals Data API | Finqual</title>
+        <meta
+          name="description"
+          content="Free financial fundamentals data API for developers. Get normalized income statements, balance sheets, cash flow statements, and key ratios for 5000+ tickers with 20+ years of history."
+        />
+        <link rel="canonical" href="https://finqual.app/" />
+
+        {/* Optional but helpful */}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Finqual" />
+        <meta property="og:url" content="https://finqual.app/" />
+        <meta property="og:title" content="Free Financial Fundamentals Data API | Finqual" />
+        <meta
+          property="og:description"
+          content="Free fundamentals API: normalized financial statements and key ratios for 5000+ tickers with 20+ years of historical data."
+        />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Free Financial Fundamentals Data API | Finqual" />
+        <meta
+          name="twitter:description"
+          content="Free fundamentals API: normalized financial statements and key ratios for 5000+ tickers with 20+ years of historical data."
+        />
+      </Helmet>
       <div className="max-w-5xl mx-auto text-center space-y-20">
         <div>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-6">Finqual</h1>
@@ -367,6 +393,32 @@ function LandingPage() {
 function PricingPage() {
   return (
     <ContentWrapper>
+      <Helmet>
+        <title>Finqual API Pricing | Free & Paid Financial Data Plans</title>
+        <meta
+          name="description"
+          content="Finqual API pricing plans. Start with a free tier for financial fundamentals, then scale with higher request limits and premium features as your needs grow."
+        />
+        <link rel="canonical" href="https://finqual.app/pricing" />
+
+        {/* Optional social metadata */}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Finqual" />
+        <meta property="og:url" content="https://finqual.app/pricing" />
+        <meta property="og:title" content="Finqual API Pricing | Free & Paid Financial Data Plans" />
+        <meta
+          property="og:description"
+          content="View Finqual API pricing. Start free and upgrade as your financial data usage grows."
+        />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Finqual API Pricing | Free & Paid Financial Data Plans" />
+        <meta
+          name="twitter:description"
+          content="View Finqual API pricing. Free tier available for financial fundamentals data."
+        />
+      </Helmet>
+
       <div className="max-w-6xl mx-auto text-center space-y-12">
         <h1 className="text-3xl font-semibold text-white">Pricing Plans</h1>
 
@@ -515,6 +567,31 @@ function DocsPage() {
 
   return (
     <ContentWrapper>
+        <Helmet>
+          <title>Finqual API Docs | Free Financial Fundamentals Data API</title>
+          <meta
+            name="description"
+            content="Finqual API documentation for financial fundamentals. Learn how to query income statements, balance sheets, cash flow statements, and key ratios via simple endpoints."
+          />
+          <link rel="canonical" href="https://finqual.app/docs" />
+
+          {/* Optional (nice for sharing + CTR) */}
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content="Finqual" />
+          <meta property="og:url" content="https://finqual.app/docs" />
+          <meta property="og:title" content="Finqual API Docs | Free Financial Fundamentals Data API" />
+          <meta
+            property="og:description"
+            content="Docs for the Finqual fundamentals API: income statements, balance sheets, cash flow statements, and financial ratios."
+          />
+
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content="Finqual API Docs | Free Financial Fundamentals Data API" />
+          <meta
+            name="twitter:description"
+            content="Docs for the Finqual fundamentals API: income statements, balance sheets, cash flow statements, and financial ratios."
+          />
+        </Helmet>
       <div className="max-w-6xl mx-auto">
         <h1 className="text-3xl font-semibold text-white mb-2">API Documentation</h1>
         <p className="text-slate-300 mb-10 max-w-3xl">
@@ -545,18 +622,17 @@ function DocsPage() {
                           const id = toId(item.path);
                           const active = id === activeId;
                           return (
-                            <button
+                            <Link
                               key={item.path}
-                              type="button"
-                              onClick={() => scrollTo(id)}
-                              className={`w-full text-left px-2 py-1.5 rounded-md text-sm transition ${
+                              to={`/docs${item.path}`}
+                              className={`block w-full text-left px-2 py-1.5 rounded-md text-sm transition ${
                                 active
-                                  ? 'bg-blue-500/10 text-blue-300 border border-blue-500/30'
-                                  : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                                  ? "bg-blue-500/10 text-blue-300 border border-blue-500/30"
+                                  : "text-slate-300 hover:text-white hover:bg-slate-800/60"
                               }`}
                             >
                               {item.path}
-                            </button>
+                            </Link>
                           );
                         })}
                       </div>
@@ -571,31 +647,8 @@ function DocsPage() {
             {DOCS_ENDPOINTS.map((ep) => {
               const id = toId(ep.path);
               return (
-                <div id={id} key={ep.path} className="scroll-mt-28 bg-slate-900 border border-slate-800 rounded-xl p-6">
-                  <h2 className="text-xl font-semibold text-blue-400 mb-2">{ep.path}</h2>
-                  <div className="border-b border-slate-800 mb-4" />
-                  <p className="text-slate-400 mb-4">{ep.description}</p>
-
-                  <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">Example request</p>
-                  <a
-                    href={ep.exampleUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block bg-slate-950 border border-slate-800 text-blue-300 hover:text-blue-200 text-sm font-mono rounded-md px-4 py-2 mb-4 transition"
-                  >
-                    {ep.exampleUrl}
-                  </a>
-
-                  <div className="border-t border-slate-800 my-6" />
-
-                  <ParamsTable />
-
-                  <div className="border-t border-slate-800 my-6" />
-
-                  <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">Example output</p>
-                  <pre className="bg-slate-950 border border-slate-800 p-4 rounded-md font-mono text-sm text-slate-200 overflow-x-auto">
-                    {ep.exampleOutput}
-                  </pre>
+                <div id={id} key={ep.path}>
+                  <EndpointCard ep={ep} ParamsTable={ParamsTable} />
                 </div>
               );
             })}
@@ -603,6 +656,116 @@ function DocsPage() {
         </div>
       </div>
     </ContentWrapper>
+  );
+}
+
+function DocsEndpointPage() {
+  const { slug } = useParams();
+
+  const ep = useMemo(() => {
+    const normalized = `/${slug}`;
+    return DOCS_ENDPOINTS.find((e) => e.path === normalized);
+  }, [slug]);
+
+  if (!ep) {
+    return (
+      <ContentWrapper>
+        <Helmet>
+          <title>Docs Not Found | Finqual API</title>
+          <meta name="robots" content="noindex" />
+        </Helmet>
+
+        <div className="max-w-3xl mx-auto">
+          <h1 className="text-2xl font-semibold text-white mb-2">Endpoint not found</h1>
+          <p className="text-slate-300 mb-6">
+            That docs endpoint doesn’t exist. Go back to the docs index.
+          </p>
+          <Link className="text-blue-400 hover:text-blue-300" to="/docs">
+            ← Back to API Documentation
+          </Link>
+        </div>
+      </ContentWrapper>
+    );
+  }
+
+  const description = `Documentation for the Finqual ${ep.path} endpoint. ${ep.description} Includes parameters, example request, and example output.`;
+
+  // reuse your ParamsTable from DocsPage by redefining it here (same code)
+  const ParamsTable = () => (
+    <div className="mb-6">
+      <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">Parameters</p>
+      <table className="w-full text-left text-slate-300 text-sm">
+        <thead>
+          <tr className="text-slate-400">
+            <th className="py-2 font-medium">Parameter</th>
+            <th className="py-2 font-medium">Type</th>
+            <th className="py-2 font-medium">Description</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-800">
+          {DOCS_PARAMS.map((p) => (
+            <tr key={p.name}>
+              <td className="py-3 font-mono text-blue-400">{p.name}</td>
+              <td className="py-3">
+                <span className="px-2 py-0.5 rounded bg-slate-800 text-xs">{p.type}</span>
+              </td>
+              <td className="py-3">{p.desc}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+
+  return (
+    <ContentWrapper>
+      <Helmet>
+        <title>{`${ep.path} Endpoint | Finqual API Docs`}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={`https://finqual.app/docs${ep.path}`} />
+      </Helmet>
+
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-6">
+          <Link className="text-blue-400 hover:text-blue-300 text-sm" to="/docs">
+            ← Back to API Documentation
+          </Link>
+        </div>
+
+        <EndpointCard ep={ep} ParamsTable={ParamsTable} />
+      </div>
+    </ContentWrapper>
+  );
+}
+
+function EndpointCard({ ep, ParamsTable }) {
+  return (
+    <div className="scroll-mt-28 bg-slate-900 border border-slate-800 rounded-xl p-6">
+      <h2 className="text-xl font-semibold text-blue-400 mb-2">{ep.path}</h2>
+      <div className="border-b border-slate-800 mb-4" />
+      <p className="text-slate-400 mb-4">{ep.description}</p>
+
+      <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">Example request</p>
+      <a
+        href={ep.exampleUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block bg-slate-950 border border-slate-800 text-blue-300 hover:text-blue-200 text-sm font-mono rounded-md px-4 py-2 mb-4 transition"
+      >
+        {ep.exampleUrl}
+      </a>
+
+      <div className="border-t border-slate-800 my-6" />
+
+      <ParamsTable />
+
+      <div className="border-t border-slate-800 my-6" />
+
+      <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">Example output</p>
+      <pre className="bg-slate-950 border border-slate-800 p-4 rounded-md font-mono text-sm text-slate-200 overflow-x-auto">
+        {ep.exampleOutput}
+      </pre>
+    </div>
   );
 }
 
@@ -1119,6 +1282,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/docs" element={<DocsPage />} />
+        <Route path="/docs/:slug" element={<DocsEndpointPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/success" element={<SuccessPage />} />
