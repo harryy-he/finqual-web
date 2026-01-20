@@ -5,8 +5,25 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && react-snap",
     "preview": "vite preview"
+  },
+  "reactSnap": {
+  "source": "dist",
+  "inlineCss": true,
+  "puppeteerArgs": ["--no-sandbox", "--disable-setuid-sandbox"],
+  "routes": [
+    "/",
+    "/docs",
+    "/pricing",
+    "/terms",
+    "/privacy",
+    "/docs/income-statement",
+    "/docs/balance-sheet",
+    "/docs/cash-flow-statement",
+    "/docs/profitability-ratios",
+    "/docs/liquidity-ratios"
+  ]
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",
