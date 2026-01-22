@@ -750,6 +750,7 @@ const shortenUrl = (url, max = 80) =>
   url.length > max ? `${url.slice(0, max)}…` : url;
 
 function EndpointCard({ ep, ParamsTable }) {
+  const [copied, setCopied] = useState(false);
   return (
     <div className="scroll-mt-28 bg-slate-900 border border-slate-800 rounded-xl p-6">
       <h2 className="text-xl font-semibold text-blue-400 mb-2">{ep.path}</h2>
@@ -770,10 +771,12 @@ function EndpointCard({ ep, ParamsTable }) {
           onClick={() => {
             navigator.clipboard.writeText(ep.exampleUrl);
             setCopied(true);
+            setTimeout(() => setCopied(false), 1500);
           }}
-          className="absolute top-2 right-2 text-xs text-slate-400 hover:text-white bg-slate-800 px-2 py-1 rounded"
+          className="absolute top-2 right-2 text-xs bg-slate-800 px-2 py-1 rounded transition
+                    text-slate-400 hover:text-white"
         >
-          Copy
+          {copied ? 'Copied!' : 'Copy'}
         </button>
       </div>
 
