@@ -428,7 +428,7 @@ function PricingPage() {
               key={tier.name}
               className={`relative bg-slate-900 border ${
                 tier.popular ? 'border-blue-500 shadow-xl' : 'border-slate-800'
-              } rounded-2xl p-8 text-left`}
+              } rounded-2xl p-8 text-left flex flex-col h-full`}
             >
               {tier.popular && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
@@ -453,7 +453,7 @@ function PricingPage() {
 
               <Link
                 to={`/register?tier=${tier.name.toLowerCase()}`}
-                className="block w-full text-center px-6 py-3 rounded-md bg-slate-800 hover:bg-slate-700 text-white font-medium transition"
+                className="mt-auto block w-full text-center px-6 py-3 rounded-md bg-slate-800 hover:bg-slate-700 text-white font-medium transition"
               >
                 Get Started
               </Link>
