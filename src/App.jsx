@@ -754,14 +754,19 @@ function EndpointCard({ ep, ParamsTable }) {
       <p className="text-slate-400 mb-4">{ep.description}</p>
 
       <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">Example request</p>
-      <a
-        href={ep.exampleUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block bg-slate-950 border border-slate-800 text-blue-300 hover:text-blue-200 text-sm font-mono rounded-md px-4 py-2 mb-4 transition"
-      >
-        {ep.exampleUrl}
-      </a>
+      
+      <div className="relative mb-4">
+        <pre className="bg-slate-950 border border-slate-800 text-blue-300 text-sm font-mono rounded-md px-4 py-2 overflow-x-auto">
+          {ep.exampleUrl}
+        </pre>
+
+        <button
+          onClick={() => navigator.clipboard.writeText(ep.exampleUrl)}
+          className="absolute top-2 right-2 text-xs text-slate-400 hover:text-white bg-slate-800 px-2 py-1 rounded"
+        >
+          Copy
+        </button>
+      </div>
 
       <div className="border-t border-slate-800 my-6" />
 
