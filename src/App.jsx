@@ -762,13 +762,22 @@ function EndpointCard({ ep, ParamsTable }) {
         </pre>
 
         <button
+          type="button"
           onClick={() => {
             navigator.clipboard.writeText(ep.exampleUrl);
             setCopied(true);
             setTimeout(() => setCopied(false), 1500);
           }}
-          className="absolute top-2 right-2 text-xs bg-slate-800 px-2 py-1 rounded transition
-                    text-slate-400 hover:text-white"
+          className="
+            absolute top-0 right-0 h-full
+            flex items-center justify-center
+            w-16
+            bg-slate-900 border-l border-slate-800
+            text-xs text-slate-400 hover:text-white
+            rounded-r-md
+            transition
+            select-none
+          "
         >
           {copied ? 'Copied!' : 'Copy'}
         </button>
