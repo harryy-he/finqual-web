@@ -746,6 +746,9 @@ function DocsEndpointPage() {
   );
 }
 
+const shortenUrl = (url, max = 80) =>
+  url.length > max ? `${url.slice(0, max)}…` : url;
+
 function EndpointCard({ ep, ParamsTable }) {
   return (
     <div className="scroll-mt-28 bg-slate-900 border border-slate-800 rounded-xl p-6">
