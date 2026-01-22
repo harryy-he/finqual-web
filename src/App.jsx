@@ -763,7 +763,7 @@ function EndpointCard({ ep, ParamsTable }) {
         </pre>
 
         {/* Copy container */}
-        <div className="bg-slate-900 border border-l-0 border-slate-800 rounded-r-md flex items-center px-3">
+        <div className="w-24 bg-slate-900 border border-l-0 border-slate-800 rounded-r-md flex items-center px-3">
           <button
             type="button"
             onClick={() => {
