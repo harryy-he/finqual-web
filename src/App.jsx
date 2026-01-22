@@ -55,7 +55,7 @@ const PRICING_TIERS = [
   {
     name: 'Pro',
     price: '$19.99/mo',
-    features: ['20,000 API calls/day', '200 requests/minute', 'Full historical data', 'All financial endpoints'],
+    features: ['20,000 API calls/day', '200 requests/minute', 'Full historical data', 'All financial endpoints', 'Priority email support'],
     popular: false
   }
 ];
@@ -441,8 +441,8 @@ function PricingPage() {
               <div className="border-t border-slate-800 mb-4" />
 
               <ul className="text-slate-300 space-y-2 mb-6">
-                {tier.features.map((f) => (
-                  <li key={f} className="flex items-center gap-2">
+                {tier.features.map((f, i) => (
+                  <li key={`${tier.name}-${i}`} className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeWidth="2" d="M5 13l4 4L19 7" />
                     </svg>
