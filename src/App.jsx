@@ -746,8 +746,10 @@ function DocsEndpointPage() {
   );
 }
 
-const shortenUrl = (url, max = 80) =>
-  url.length > max ? `${url.slice(0, max)}…` : url;
+const prettyUrl = (url) =>
+  url
+    .replace('?', '?\n')
+    .replace(/&/g, '&\n');
 
 function EndpointCard({ ep, ParamsTable }) {
   const [copied, setCopied] = useState(false);
@@ -760,11 +762,8 @@ function EndpointCard({ ep, ParamsTable }) {
       <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">Example request</p>
 
       <div className="relative mb-4">
-        <pre
-          title={ep.exampleUrl}
-          className="bg-slate-950 border border-slate-800 text-blue-300 text-sm font-mono rounded-md px-4 py-2 overflow-hidden whitespace-nowrap text-ellipsis"
-        >
-          {shortenUrl(ep.exampleUrl)}
+        <pre className="bg-slate-950 border border-slate-800 text-blue-300 text-sm font-mono rounded-md px-4 py-2 whitespace-pre-wrap overflow-x-auto">
+          {prettyUrl(ep.exampleUrl)}
         </pre>
 
         <button
