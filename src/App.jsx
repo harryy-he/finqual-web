@@ -746,11 +746,6 @@ function DocsEndpointPage() {
   );
 }
 
-const prettyUrl = (url) =>
-  url
-    .replace('?', '?\n')
-    .replace(/&/g, '&\n');
-
 function EndpointCard({ ep, ParamsTable }) {
   const [copied, setCopied] = useState(false);
   return (
@@ -762,8 +757,8 @@ function EndpointCard({ ep, ParamsTable }) {
       <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">Example request</p>
 
       <div className="relative mb-4">
-        <pre className="bg-slate-950 border border-slate-800 text-blue-300 text-sm font-mono rounded-md px-4 py-2 whitespace-pre-wrap overflow-x-auto">
-          {prettyUrl(ep.exampleUrl)}
+        <pre className="bg-slate-950 border border-slate-800 text-blue-300 text-sm font-mono rounded-md px-4 py-2 pr-20 whitespace-pre-wrap break-all">
+          {ep.exampleUrl}
         </pre>
 
         <button
