@@ -756,31 +756,35 @@ function EndpointCard({ ep, ParamsTable }) {
 
       <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">Example request</p>
 
-      <div className="relative mb-4">
-        <pre className="bg-slate-950 border border-slate-800 text-blue-300 text-sm font-mono rounded-md px-4 py-2 pr-20 whitespace-pre-wrap break-all">
+      <div className="relative mb-4 flex">
+        {/* Code block */}
+        <pre className="flex-1 bg-slate-950 border border-slate-800 text-blue-300 text-sm font-mono rounded-l-md px-4 py-2 whitespace-pre-wrap break-all">
           {ep.exampleUrl}
         </pre>
 
-        <button
-          type="button"
-          onClick={() => {
-            navigator.clipboard.writeText(ep.exampleUrl);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 1500);
-          }}
-          className="
-            absolute top-0 right-0 h-full
-            flex items-center justify-center
-            w-16
-            bg-slate-900 border-l border-slate-800
-            text-xs text-slate-400 hover:text-white
-            rounded-r-md
-            transition
-            select-none
-          "
-        >
-          {copied ? 'Copied!' : 'Copy'}
-        </button>
+        {/* Copy container */}
+        <div className="bg-slate-900 border border-l-0 border-slate-800 rounded-r-md flex items-center px-3">
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard.writeText(ep.exampleUrl);
+              setCopied(true);
+              setTimeout(() => setCopied(false), 1500);
+            }}
+            className="
+              text-xs
+              bg-slate-800 hover:bg-slate-700
+              text-slate-200
+              px-3 py-1.5
+              rounded-md
+              font-medium
+              transition
+              select-none
+            "
+          >
+            {copied ? 'Copied!' : 'Copy'}
+          </button>
+        </div>
       </div>
 
       <div className="border-t border-slate-800 my-6" />
