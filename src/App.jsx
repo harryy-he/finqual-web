@@ -384,10 +384,10 @@ function LandingPage() {
             <pre className="overflow-x-auto text-sm text-slate-200 bg-slate-950 border border-slate-800 rounded-xl p-5">
         {incomeStatementEndpoint.exampleOutput}
             </pre>
-            
+
             {/* Feature-style highlights */}
             <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="bg-slate-950 border border-slate-800 rounded-xl p-6 flex flex-col items-start">
+              <div className="bg-slate-800/60 border border-slate-700 rounded-xl p-6 flex flex-col items-start">
                 <svg
                   className="w-10 h-10 text-blue-400 mb-2"
                   fill="none"
@@ -405,7 +405,7 @@ function LandingPage() {
                 </p>
               </div>
 
-              <div className="bg-slate-950 border border-slate-800 rounded-xl p-6 flex flex-col items-start">
+              <div className="bg-slate-800/60 border border-slate-700 rounded-xl p-6 flex flex-col items-start">
                 <svg
                   className="w-10 h-10 text-blue-400 mb-2"
                   fill="none"
@@ -427,7 +427,7 @@ function LandingPage() {
                 </p>
               </div>
 
-              <div className="bg-slate-950 border border-slate-800 rounded-xl p-6 flex flex-col items-start">
+              <div className="bg-slate-800/60 border border-slate-700 rounded-xl p-6 flex flex-col items-start">
                 <svg
                   className="w-10 h-10 text-blue-400 mb-2"
                   fill="none"
