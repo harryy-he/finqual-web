@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-const STORAGE_KEY = "cookieConsent"; // "accepted" | "rejected"
+const STORAGE_KEY = "cookieConsent";
 
 export default function CookieConsent({ onAccept, onReject }) {
   const [show, setShow] = useState(false);
@@ -26,62 +26,54 @@ export default function CookieConsent({ onAccept, onReject }) {
   if (!show) return null;
 
   return (
-    <div style={styles.wrap}>
-      <div style={styles.card}>
-        <div style={styles.text}>
-          We use cookies to improve the site and understand usage.{" "}
-          <Link to="/privacy" style={styles.link}>Learn more</Link>.
+    <div className="fixed inset-x-0 bottom-4 z-[9999] px-4">
+      <div className="mx-auto max-w-4xl rounded-2xl bg-neutral-900 border border-neutral-800 shadow-2xl p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+        
+        {/* Left: icon + text */}
+        <div className="flex gap-4">
+          <svg
+            className="w-10 h-10 text-blue-400 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeWidth="1.5"
+              d="M12 8v4l3 3M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+
+          <div className="text-sm text-neutral-300 leading-relaxed">
+            <div className="font-medium text-white mb-1">
+              Cookies & Privacy
+            </div>
+            We use cookies to understand usage and improve the product.{" "}
+            <Link
+              to="/privacy"
+              className="text-blue-400 hover:text-blue-300 underline underline-offset-2"
+            >
+              Learn more
+            </Link>
+            .
+          </div>
         </div>
 
-        <div style={styles.actions}>
-          <button onClick={reject} style={styles.secondary}>Reject</button>
-          <button onClick={accept} style={styles.primary}>Accept</button>
+        {/* Right: actions */}
+        <div className="flex gap-2 w-full sm:w-auto">
+          <button
+            onClick={reject}
+            className="flex-1 sm:flex-none rounded-xl border border-neutral-700 px-4 py-2 text-sm text-neutral-300 hover:bg-neutral-800 transition"
+          >
+            Reject
+          </button>
+          <button
+            onClick={accept}
+            className="flex-1 sm:flex-none rounded-xl bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-400 transition"
+          >
+            Accept
+          </button>
         </div>
       </div>
     </div>
   );
 }
-
-const styles = {
-  wrap: {
-    position: "fixed",
-    left: 0,
-    right: 0,
-    bottom: 16,
-    display: "flex",
-    justifyContent: "center",
-    zIndex: 9999,
-    padding: "0 12px",
-  },
-  card: {
-    width: "min(920px, 100%)",
-    background: "#111",
-    color: "#fff",
-    borderRadius: 14,
-    padding: 16,
-    display: "flex",
-    gap: 12,
-    alignItems: "center",
-    justifyContent: "space-between",
-    boxShadow: "0 10px 30px rgba(0,0,0,0.35)",
-  },
-  text: { lineHeight: 1.4, fontSize: 14 },
-  link: { color: "#9ad0ff" },
-  actions: { display: "flex", gap: 8, flexShrink: 0 },
-  primary: {
-    background: "#4CAF50",
-    border: "none",
-    padding: "10px 14px",
-    borderRadius: 10,
-    color: "#fff",
-    cursor: "pointer",
-  },
-  secondary: {
-    background: "transparent",
-    border: "1px solid rgba(255,255,255,0.35)",
-    padding: "10px 14px",
-    borderRadius: 10,
-    color: "#fff",
-    cursor: "pointer",
-  },
-};
