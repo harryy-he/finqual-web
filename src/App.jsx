@@ -449,7 +449,7 @@ function LandingPage() {
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
               <Link
                 to="/docs"
-                className="inline-flex items-center justify-center bg-slate-900 border border-slate-800 text-white px-6 py-3 rounded-md font-medium hover:bg-slate-700 transition"
+                className="inline-flex items-center justify-center bg-slate-950 border border-slate-800 text-white px-6 py-3 rounded-md font-medium hover:bg-slate-700 transition"
               >
                 View request examples
               </Link>
