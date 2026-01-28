@@ -326,7 +326,7 @@ function LandingPage() {
           content="Free fundamentals API: normalized financial statements and key ratios for 5000+ tickers with 20+ years of historical data."
         />
       </Helmet>
-      <div className="max-w-5xl mx-auto text-center space-y-16">
+      <div className="max-w-5xl mx-auto text-center space-y-12">
         <div>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-6">Finqual</h1>
           <p className="text-lg md:text-xl text-white mb-8">
