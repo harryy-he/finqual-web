@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const STORAGE_KEY = "cookieConsent"; // "accepted" | "rejected"
 
-export default function CookieBanner({ onAccept, onReject }) {
+export default function CookieConsent({ onAccept, onReject }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {

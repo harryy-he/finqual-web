@@ -1434,7 +1434,7 @@ export default function App() {
         <Route path="/privacy" element={<PrivacyPage />} />
       </Routes>
 
-      <CookieBanner
+      <CookieConsent
         onAccept={() => setConsent("accepted")}
         onReject={() => setConsent("rejected")}
       />
