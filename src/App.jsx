@@ -384,10 +384,10 @@ function LandingPage() {
             <pre className="overflow-x-auto text-sm text-slate-200 bg-slate-950 border border-slate-800 rounded-xl p-5">
         {incomeStatementEndpoint.exampleOutput}
             </pre>
-
+            
             {/* Feature-style highlights */}
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-10">
-              <div className="flex flex-col items-start">
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="bg-slate-950 border border-slate-800 rounded-xl p-6 flex flex-col items-start">
                 <svg
                   className="w-10 h-10 text-blue-400 mb-2"
                   fill="none"
@@ -400,28 +400,34 @@ function LandingPage() {
                 <h3 className="text-lg font-semibold text-white mb-1">Consistent Fields</h3>
                 <h4 className="text-blue-400 font-semibold mb-2">Standardized Schema</h4>
                 <p className="text-slate-300 text-sm">
-                  Field names and structure remain consistent across all companies and years, making cross-company comparisons trivial.
+                  Field names and structure remain consistent across all companies and years,
+                  making cross-company comparisons trivial.
                 </p>
               </div>
 
-              <div className="flex flex-col items-start">
+              <div className="bg-slate-950 border border-slate-800 rounded-xl p-6 flex flex-col items-start">
                 <svg
                   className="w-10 h-10 text-blue-400 mb-2"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
                 >
-                  <path strokeWidth="1.5" d="M3 17l6-6 4 4 8-8" />
+                  {/* Line chart icon */}
+                  <path
+                    strokeWidth="1.5"
+                    d="M4 17l5-5 4 4 7-7M4 4v16h16"
+                  />
                 </svg>
 
                 <h3 className="text-lg font-semibold text-white mb-1">Time-Series Ready</h3>
                 <h4 className="text-blue-400 font-semibold mb-2">Year-Keyed Financials</h4>
                 <p className="text-slate-300 text-sm">
-                  Financials are keyed by fiscal year, making them easy to plug directly into backtests, charts, and models.
+                  Financials are keyed by fiscal year, making them easy to plug directly into
+                  backtests, charts, and quantitative models.
                 </p>
               </div>
 
-              <div className="flex flex-col items-start">
+              <div className="bg-slate-950 border border-slate-800 rounded-xl p-6 flex flex-col items-start">
                 <svg
                   className="w-10 h-10 text-blue-400 mb-2"
                   fill="none"
@@ -434,7 +440,8 @@ function LandingPage() {
                 <h3 className="text-lg font-semibold text-white mb-1">Analysis-Ready</h3>
                 <h4 className="text-blue-400 font-semibold mb-2">Clean & Normalized</h4>
                 <p className="text-slate-300 text-sm">
-                  No messy labels or inconsistent line items — just clean numerical data ready for research and production use.
+                  No messy labels or inconsistent line items — just clean numerical data
+                  ready for research and production use.
                 </p>
               </div>
             </div>
