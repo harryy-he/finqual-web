@@ -340,7 +340,7 @@ function LandingPage() {
               to="/register?tier=free"
               className="bg-blue-500 text-white px-7 py-3 rounded-md font-medium hover:bg-blue-600 transition"
             >
-              Get a Free API Key
+              Get a Free API key
             </Link>
             <Link
               to="/docs"
@@ -351,7 +351,7 @@ function LandingPage() {
           </div>
         </div>
 
-        <div className="border-t border-slate-800 my-6" />
+        <div className="border-t border-slate-800 my-16" />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-left">
           {HOME_FEATURES.map((feature) => (
@@ -367,7 +367,7 @@ function LandingPage() {
           ))}
         </div>
         
-        <div className="border-t border-slate-800 my-6" />
+        <div className="border-t border-slate-800 my-16" />
 
         {/* Example API Response – Income Statement */}
         {incomeStatementEndpoint && (
@@ -458,13 +458,13 @@ function LandingPage() {
                 to="/register?tier=free"
                 className="inline-flex items-center justify-center bg-blue-500 text-white px-6 py-3 rounded-md font-medium hover:bg-blue-600 transition"
               >
-                Get a free API key to try it
+                Get a free API key to try
               </Link>
             </div>
           </div>
         )}
 
-        <div className="border-t border-slate-800 my-6" />
+        <div className="border-t border-slate-800 my-16" />
 
         <div>
           <h2 className="text-2xl font-semibold text-white mb-4">About Finqual</h2>
