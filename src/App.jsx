@@ -446,12 +446,12 @@ function LandingPage() {
               </div>
             </div>
 
-            <div className="mt-8">
+            <div className="mt-8 flex flex-col sm:flex-row gap-4">
               <Link
                 to="/docs"
-                className="inline-flex items-center text-blue-400 hover:text-blue-300 font-medium"
+                className="inline-flex items-center justify-center bg-blue-500 text-white px-6 py-3 rounded-md font-medium hover:bg-blue-600 transition"
               >
-                See how to query this endpoint →
+                See how to query this endpoint
               </Link>
             </div>
           </div>
