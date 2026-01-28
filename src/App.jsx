@@ -294,6 +294,11 @@ function ContentWrapper({ children }) {
 
 // ---------- Pages ----------
 function LandingPage() {
+
+  const incomeStatementEndpoint = DOCS_ENDPOINTS.find(
+    (e) => e.path === '/income-statement'
+  );
+
   return (
     <ContentWrapper>
       <Helmet>
@@ -328,7 +333,7 @@ function LandingPage() {
             Financial data API covering normalised, clean and consistent income statements, balance sheets, cash flows, and key ratios
             - built for developers and retail investors. Over <span className="font-semibold">5000+ tickers</span>{' '}
             supported, with historical data spanning <span className="font-semibold">20+ years</span> including quarterly
-            reports.
+            reports generated directly from SEC filings.
           </p>
           <div className="flex flex-col md:flex-row justify-center gap-6">
             <Link
@@ -361,6 +366,55 @@ function LandingPage() {
             </div>
           ))}
         </div>
+
+        {/* Example API Response – Income Statement */}
+        {incomeStatementEndpoint && (
+          <div className="text-left bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-7">
+            <div className="max-w-3xl">
+              <h2 className="text-white font-semibold text-xl">Example API Response</h2>
+              <p className="text-slate-300 mt-2">
+                Annual <span className="font-semibold text-white">income statement</span> response for{' '}
+                <span className="font-mono text-white">AAPL</span>. This is the normalized structure returned by the API.
+              </p>
+            </div>
+
+            <pre className="mt-5 overflow-x-auto text-sm text-slate-200 bg-slate-950 border border-slate-800 rounded-xl p-4">
+        {incomeStatementEndpoint.exampleOutput}
+            </pre>
+
+            <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div className="bg-slate-950 border border-slate-800 rounded-lg p-3 text-slate-300">
+                <div className="text-slate-400">Consistent fields</div>
+                <div className="mt-1">
+                  Same field names across all tickers and years
+                </div>
+              </div>
+
+              <div className="bg-slate-950 border border-slate-800 rounded-lg p-3 text-slate-300">
+                <div className="text-slate-400">Time-series friendly</div>
+                <div className="mt-1">
+                  Financials keyed by fiscal year
+                </div>
+              </div>
+
+              <div className="bg-slate-950 border border-slate-800 rounded-lg p-3 text-slate-300">
+                <div className="text-slate-400">Analysis-ready</div>
+                <div className="mt-1">
+                  Clean numbers for modeling, screening, and backtests
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-5">
+              <Link
+                to="/docs"
+                className="inline-flex items-center text-blue-400 hover:text-blue-300 font-medium"
+              >
+                See how to query this endpoint →
+              </Link>
+            </div>
+          </div>
+        )}
 
         <div className="border-t border-slate-800 my-16" />
 
