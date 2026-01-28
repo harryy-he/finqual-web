@@ -366,46 +366,80 @@ function LandingPage() {
             </div>
           ))}
         </div>
+        
+        <div className="border-t border-slate-800 my-16" />
 
         {/* Example API Response – Income Statement */}
         {incomeStatementEndpoint && (
-          <div className="text-left bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-7">
-            <div className="max-w-3xl">
-              <h2 className="text-white font-semibold text-xl">Example API Response</h2>
-              <p className="text-slate-300 mt-2">
-                Annual <span className="font-semibold text-white">income statement</span> response for{' '}
-                <span className="font-mono text-white">AAPL</span>. This is the normalized structure returned by the API.
+          <div className="text-left bg-slate-900 border border-slate-800 rounded-2xl p-8">
+            <div className="max-w-3xl mb-8">
+              <h2 className="text-2xl font-semibold text-white">Example API Response</h2>
+              <p className="text-slate-300 text-lg mt-3">
+                Annual <span className="font-semibold text-white">income statement</span> data for{' '}
+                <span className="font-mono text-white">AAPL</span>, returned in a clean, normalized structure designed for
+                analysis and modeling.
               </p>
             </div>
 
-            <pre className="mt-5 overflow-x-auto text-sm text-slate-200 bg-slate-950 border border-slate-800 rounded-xl p-4">
+            <pre className="overflow-x-auto text-sm text-slate-200 bg-slate-950 border border-slate-800 rounded-xl p-5">
         {incomeStatementEndpoint.exampleOutput}
             </pre>
 
-            <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-              <div className="bg-slate-950 border border-slate-800 rounded-lg p-3 text-slate-300">
-                <div className="text-slate-400">Consistent fields</div>
-                <div className="mt-1">
-                  Same field names across all tickers and years
-                </div>
+            {/* Feature-style highlights */}
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-10">
+              <div className="flex flex-col items-start">
+                <svg
+                  className="w-10 h-10 text-blue-400 mb-2"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeWidth="1.5" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+
+                <h3 className="text-lg font-semibold text-white mb-1">Consistent Fields</h3>
+                <h4 className="text-blue-400 font-semibold mb-2">Standardized Schema</h4>
+                <p className="text-slate-300 text-sm">
+                  Field names and structure remain consistent across all companies and years, making cross-company comparisons trivial.
+                </p>
               </div>
 
-              <div className="bg-slate-950 border border-slate-800 rounded-lg p-3 text-slate-300">
-                <div className="text-slate-400">Time-series friendly</div>
-                <div className="mt-1">
-                  Financials keyed by fiscal year
-                </div>
+              <div className="flex flex-col items-start">
+                <svg
+                  className="w-10 h-10 text-blue-400 mb-2"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeWidth="1.5" d="M3 17l6-6 4 4 8-8" />
+                </svg>
+
+                <h3 className="text-lg font-semibold text-white mb-1">Time-Series Ready</h3>
+                <h4 className="text-blue-400 font-semibold mb-2">Year-Keyed Financials</h4>
+                <p className="text-slate-300 text-sm">
+                  Financials are keyed by fiscal year, making them easy to plug directly into backtests, charts, and models.
+                </p>
               </div>
 
-              <div className="bg-slate-950 border border-slate-800 rounded-lg p-3 text-slate-300">
-                <div className="text-slate-400">Analysis-ready</div>
-                <div className="mt-1">
-                  Clean numbers for modeling, screening, and backtests
-                </div>
+              <div className="flex flex-col items-start">
+                <svg
+                  className="w-10 h-10 text-blue-400 mb-2"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeWidth="1.5" d="M12 3v18m9-9H3" />
+                </svg>
+
+                <h3 className="text-lg font-semibold text-white mb-1">Analysis-Ready</h3>
+                <h4 className="text-blue-400 font-semibold mb-2">Clean & Normalized</h4>
+                <p className="text-slate-300 text-sm">
+                  No messy labels or inconsistent line items — just clean numerical data ready for research and production use.
+                </p>
               </div>
             </div>
 
-            <div className="mt-5">
+            <div className="mt-8">
               <Link
                 to="/docs"
                 className="inline-flex items-center text-blue-400 hover:text-blue-300 font-medium"
