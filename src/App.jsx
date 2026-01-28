@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Route, Routes, Link, useLocation, useNavigate,
 import { Helmet } from "react-helmet-async";
 import { Analytics } from '@vercel/analytics/react';
 import CookieConsent from "./CookieConsent";
+import ScrollToTop from "./ScrollToTop";
 
 // ---------- Shared data & helpers ----------
 const toId = (path) => path.replace(/^\//, '');
@@ -1421,6 +1422,7 @@ export default function App() {
 
   return (
     <Router>
+      <ScrollToTop />
       <Navbar />
 
       <Routes>
