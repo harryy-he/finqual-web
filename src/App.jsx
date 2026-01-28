@@ -445,13 +445,20 @@ function LandingPage() {
                 </p>
               </div>
             </div>
-
+            
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
               <Link
                 to="/docs"
+                className="inline-flex items-center justify-center bg-slate-800 border border-slate-700 text-white px-6 py-3 rounded-md font-medium hover:bg-slate-700 transition"
+              >
+                View request examples
+              </Link>
+
+              <Link
+                to="/register?tier=free"
                 className="inline-flex items-center justify-center bg-blue-500 text-white px-6 py-3 rounded-md font-medium hover:bg-blue-600 transition"
               >
-                See how to query this endpoint
+                Get a free API key to try it
               </Link>
             </div>
           </div>
