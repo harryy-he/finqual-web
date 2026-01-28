@@ -203,7 +203,7 @@ function LogoMark() {
 
 function Navbar() {
   return (
-    <nav className="bg-slate-950 text-white p-4 flex justify-between items-center font-sans shadow-lg">
+    <nav className="sticky top-0 z-50 bg-slate-950 text-white p-4 flex justify-between items-center font-sans shadow-lg">
       <div className="flex items-center space-x-3">
         <Link to="/" className="flex items-center space-x-3">
           <LogoMark />
