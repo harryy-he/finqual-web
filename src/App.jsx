@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BrowserRouter as Router, Route, Routes, Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Helmet } from "react-helmet-async";
 import { Analytics } from '@vercel/analytics/react';
+import CookieConsent from "./CookieConsent";
 
 // ---------- Shared data & helpers ----------
 const toId = (path) => path.replace(/^\//, '');
@@ -1409,10 +1410,19 @@ function PrivacyPage() {
   );
 }
 
+const STORAGE_KEY = "cookieConsent";
+
 export default function App() {
+  const [consent, setConsent] = useState(null);
+
+  useEffect(() => {
+    setConsent(localStorage.getItem(STORAGE_KEY));
+  }, []);
+
   return (
     <Router>
       <Navbar />
+
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/docs" element={<DocsPage />} />
@@ -1423,7 +1433,13 @@ export default function App() {
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
       </Routes>
-      <Analytics />
+
+      <CookieBanner
+        onAccept={() => setConsent("accepted")}
+        onReject={() => setConsent("rejected")}
+      />
+
+      {consent === "accepted" ? <Analytics /> : null}
     </Router>
   );
 }
