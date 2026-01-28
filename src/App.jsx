@@ -340,7 +340,7 @@ function LandingPage() {
               to="/register?tier=free"
               className="bg-blue-500 text-white px-7 py-3 rounded-md font-medium hover:bg-blue-600 transition"
             >
-              Get a Free API key
+              Get a free API key
             </Link>
             <Link
               to="/docs"
