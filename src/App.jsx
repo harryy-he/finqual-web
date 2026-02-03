@@ -4,6 +4,8 @@ import { Helmet } from "react-helmet-async";
 import { Analytics } from '@vercel/analytics/react';
 import CookieConsent from "./CookieConsent";
 import ScrollToTop from "./ScrollToTop";
+import GoogleSheetsPage from './GoogleSheets';
+import DocsDropDown from './DocsDropdown';
 
 // ---------- Shared data & helpers ----------
 const toId = (path) => path.replace(/^\//, '');
@@ -215,9 +217,7 @@ function Navbar() {
           Home
         </Link>
         <span className="border-l border-slate-700 h-5" />
-        <Link to="/docs" className="hover:text-blue-400 transition px-2">
-          Docs
-        </Link>
+        <DocsDropdown />
         <span className="border-l border-slate-700 h-5" />
         <Link to="/pricing" className="hover:text-blue-400 transition px-2">
           Pricing
@@ -1430,6 +1430,7 @@ export default function App() {
         <Route path="/docs" element={<DocsPage />} />
         <Route path="/docs/:slug" element={<DocsEndpointPage />} />
         <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/googlesheets" element={<GoogleSheetsPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/success" element={<SuccessPage />} />
         <Route path="/terms" element={<TermsPage />} />
