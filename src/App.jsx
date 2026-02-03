@@ -5,7 +5,7 @@ import { Analytics } from '@vercel/analytics/react';
 import CookieConsent from "./CookieConsent";
 import ScrollToTop from "./ScrollToTop";
 import GoogleSheetsPage from './GoogleSheets';
-import DocsDropDown from './DocsDropdown';
+import DocsDropdown from './DocsDropdown';
 
 // ---------- Shared data & helpers ----------
 const toId = (path) => path.replace(/^\//, '');
