@@ -299,10 +299,6 @@ export default function GoogleSheetsPage() {
                     </InlineCode>
                   </div>
                 </div>
-
-                <p className="text-slate-400 text-sm">
-                  Optional: you can pass an API key as a third argument, but setting it in the menu is recommended.
-                </p>
               </Callout>
 
               <Callout title="FINQUALX (template-friendly)">
@@ -324,10 +320,6 @@ export default function GoogleSheetsPage() {
                     <InlineCode>FINQUALX("/profitability-ratios", "AAPL", 2020, 2025, FALSE)</InlineCode>
                   </div>
                 </div>
-
-                <p className="text-slate-400 text-sm">
-                  Quarter accepts TRUE/FALSE, true/false, 1/0, yes/no. Blank omits the parameter.
-                </p>
               </Callout>
             </SectionCard>
 
