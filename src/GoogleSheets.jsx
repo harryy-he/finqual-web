@@ -103,6 +103,48 @@ function Callout({ title, children }) {
   );
 }
 
+function FormulaCard({ title, description, example, notes }) {
+  const [copied, setCopied] = useState(false);
+
+  return (
+    <div className="scroll-mt-28 bg-slate-900 border border-slate-800 rounded-xl p-6">
+      <h3 className="text-xl font-semibold text-blue-400 mb-2">{title}</h3>
+      <div className="border-b border-slate-800 mb-4" />
+
+      {description ? <p className="text-slate-400 mb-4">{description}</p> : null}
+
+      <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">Example formula</p>
+
+      <div className="relative mb-4 flex">
+        <pre className="flex-1 bg-slate-950 border border-slate-800 text-blue-300 text-sm font-mono rounded-l-md px-4 py-2 whitespace-pre-wrap break-all">
+          {example}
+        </pre>
+
+        <div className="w-24 bg-slate-900 border border-l-0 border-slate-800 rounded-r-md flex items-center justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard.writeText(example);
+              setCopied(true);
+              window.setTimeout(() => setCopied(false), 1500);
+            }}
+            className="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-md font-medium transition select-none"
+          >
+            {copied ? "Copied!" : "Copy"}
+          </button>
+        </div>
+      </div>
+
+      {notes ? (
+        <>
+          <div className="border-t border-slate-800 my-4" />
+          <div className="text-slate-400 text-sm space-y-2">{notes}</div>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
 export default function GoogleSheetsPage() {
   // Keep this stable (no need to memoize a literal array)
   const SECTIONS = [
@@ -280,52 +322,36 @@ export default function GoogleSheetsPage() {
 
             {/* Formulas section */}
             <SectionCard id={toId("Formulas")} title="Formulas">
-            <h3 className="text-lg font-semibold text-white">FINQUAL</h3>
-            <p>
-                Use <InlineCode>FINQUAL</InlineCode> to retrieve data from any endpoint using a query string.
-            </p>
+            <div className="space-y-6">
+                <FormulaCard
+                title="FINQUAL"
+                description="Query any endpoint using a query string. Recommended when you want full flexibility over parameters."
+                example={`FINQUAL("/profitability-ratios", "ticker=AAPL&start=2020&end=2025&quarter=false")`}
+                notes={
+                    <>
+                    <p>
+                        Syntax: <InlineCode>FINQUAL(endpoint, queryString)</InlineCode>
+                    </p>
+                    </>
+                }
+                />
 
-            <p className="text-slate-400">
-                Syntax:
-                <br />
-                <InlineCode>FINQUAL(endpoint, queryString)</InlineCode>
-            </p>
-
-            <p className="text-slate-400">
-                Example:
-                <br />
-                <InlineCode>
-                FINQUAL("/profitability-ratios", "ticker=AAPL&start=2020&end=2025&quarter=false")
-                </InlineCode>
-            </p>
-
-            <p className="text-slate-400">
-                You can optionally pass an API key as a third argument, but storing it via the menu is recommended.
-            </p>
-
-            <div className="border-t border-slate-800 my-6" />
-
-            <h3 className="text-lg font-semibold text-white">FINQUALX</h3>
-            <p>
-                <InlineCode>FINQUALX</InlineCode> is designed for spreadsheet templates and cell-driven models.
-                It builds the query string automatically using common inputs.
-            </p>
-
-            <p className="text-slate-400">
-                Syntax:
-                <br />
-                <InlineCode>FINQUALX(endpoint, ticker, startYear, endYear, quarter)</InlineCode>
-            </p>
-
-            <p className="text-slate-400">
-                Example:
-                <br />
-                <InlineCode>FINQUALX("/profitability-ratios", "AAPL", 2020, 2025, FALSE)</InlineCode>
-            </p>
-
-            <p className="text-slate-400">
-                Quarter accepts TRUE/FALSE, true/false, 1/0, yes/no. Leaving it blank removes the parameter.
-            </p>
+                <FormulaCard
+                title="FINQUALX"
+                description="Template-friendly helper for cell-driven models. Builds query parameters automatically from common inputs."
+                example={`FINQUALX("/profitability-ratios", "AAPL", 2020, 2025, FALSE)`}
+                notes={
+                    <>
+                    <p>
+                        Syntax: <InlineCode>FINQUALX(endpoint, ticker, startYear, endYear, quarter)</InlineCode>
+                    </p>
+                    <p className="text-slate-500">
+                        Example with cells: <InlineCode>FINQUALX(endpointCell, tickerCell, startYearCell, endYearCell, quarterCell)</InlineCode>
+                    </p>
+                    </>
+                }
+                />
+            </div>
             </SectionCard>
 
             {/* Troubleshooting section */}
