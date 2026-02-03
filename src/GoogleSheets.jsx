@@ -209,31 +209,11 @@ const SHEETS_ITEMS = [
     ),
     },
 
-
-    {
-    group: "Formulas",
-    title: "=FINQUAL",
-    description: "Query any endpoint using a query string. Best when you want full flexibility over parameters.",
-    example: `=FINQUAL("/profitability-ratios", "ticker=AAPL&start=2020&end=2025&quarter=false")`,
-    showParams: true,
-    paramsTitle: "Parameters",
-    params: [
-        { name: "endPoint", type: "string", desc: "API endpoint"},
-        { name: "queryString", type: "string", desc: "Endpoint query string parameters"},
-    ],
-    extra: (
-        <>
-        <p className="text-slate-400">
-            Syntax: <InlineCode>=FINQUAL(endPoint, queryString)</InlineCode>
-        </p>
-        </>
-    ),
-    },
-
+    
     {
     group: "Formulas",
     title: "=FINQUALX",
-    description: "Template-friendly helper for cell-driven models. Builds the query string for common inputs.",
+    description: "Default function for Google Sheets, builds the query string for common inputs and outputs can be changed by modifying the formula.",
     example: `=FINQUALX("/income-statement", "AAPL", 2020, 2025, FALSE)`,
     showParams: true,
     paramsTitle: "Parameters",
@@ -248,6 +228,26 @@ const SHEETS_ITEMS = [
         <>
         <p className="text-slate-400">
             Syntax: <InlineCode>=FINQUALX(endpoint, ticker, startYear, endYear, quarter)</InlineCode>
+        </p>
+        </>
+    ),
+    },
+
+    {
+    group: "Formulas",
+    title: "=FINQUAL",
+    description: "Query any endpoint using a query string. Best when you want full flexibility over parameters.",
+    example: `=FINQUAL("/balance-sheet", "ticker=AAPL&start=2020&end=2025&quarter=false")`,
+    showParams: true,
+    paramsTitle: "Parameters",
+    params: [
+        { name: "endPoint", type: "string", desc: "Endpoint path (see API documentation for all endpoints)"},
+        { name: "queryString", type: "string", desc: "Endpoint query string parameters"},
+    ],
+    extra: (
+        <>
+        <p className="text-slate-400">
+            Syntax: <InlineCode>=FINQUAL(endPoint, queryString)</InlineCode>
         </p>
         </>
     ),
