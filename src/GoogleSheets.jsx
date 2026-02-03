@@ -2,9 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 
-// Use your existing wrappers if you already have them:
-// import ContentWrapper from "../components/ContentWrapper";
-
 function Footer() {
   return (
     <footer className="bg-slate-950 text-slate-400 text-sm py-6 mt-12 border-t border-slate-800 px-6">
@@ -82,9 +79,49 @@ function InlineCode({ children }) {
   );
 }
 
+const SHEETS_PARAMS = [
+  { name: "endpoint", type: "string", desc: "API endpoint path (e.g. /income-statement)" },
+  { name: "ticker", type: "string", desc: "Ticker symbol (e.g. AAPL)" },
+  { name: "start", type: "number", desc: "Starting fiscal year" },
+  { name: "end", type: "number", desc: "Ending fiscal year" },
+  { name: "quarter", type: "boolean", desc: "Return quarterly data instead of annual" },
+];
+
+function ParamsTable({ title = "Parameters", params = SHEETS_PARAMS }) {
+  return (
+    <div className="mb-6">
+      <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">{title}</p>
+      <table className="w-full table-fixed text-left text-slate-300 text-sm">
+        <thead>
+          <tr className="text-slate-400">
+            <th className="py-2 font-medium w-[25%]">Parameter</th>
+            <th className="py-2 font-medium w-[25%]">Type</th>
+            <th className="py-2 font-medium w-[60%]">Description</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-800">
+          {params.map((p) => (
+            <tr key={p.name}>
+              <td className="py-3 font-mono text-blue-400">{p.name}</td>
+              <td className="py-3">
+                <span className="px-2 py-0.5 rounded bg-slate-800 text-xs">{p.type}</span>
+              </td>
+              <td className="py-3">{p.desc}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /**
- * Docs-like card with optional copyable "Example formula" block.
- * Matches the visual language of EndpointCard.
+ * Docs-like card. Supports:
+ * - title/description
+ * - optional body
+ * - optional example formula with copy
+ * - optional parameters table
+ * - optional extra content
  */
 function SheetsDocCard({ item }) {
   const [copied, setCopied] = useState(false);
@@ -127,6 +164,13 @@ function SheetsDocCard({ item }) {
         </>
       ) : null}
 
+      {item.showParams ? (
+        <>
+          <div className="border-t border-slate-800 my-6" />
+          <ParamsTable title={item.paramsTitle || "Parameters"} params={item.params || SHEETS_PARAMS} />
+        </>
+      ) : null}
+
       {item.extra ? (
         <>
           <div className="border-t border-slate-800 my-6" />
@@ -138,107 +182,110 @@ function SheetsDocCard({ item }) {
 }
 
 const SHEETS_ITEMS = [
-  {
+    {
     group: "Setup",
-    title: "Install and set your API key",
-    description:
-      "Install the connector, then set your Finqual API key once. Your key is stored per user.",
+    title: "Getting started",
+    description: "Install the connector, then get a free API key and save it once per user.",
     body: (
-      <>
-        <p>
-          After installing the connector, set your API key via{" "}
-          <InlineCode>Extensions → Finqual → Set API Key</InlineCode>.
-        </p>
-        <p className="text-slate-400">
-          Recommended: store the key via the menu so you don’t place secrets in spreadsheet cells.
-        </p>
-      </>
-    ),
-  },
+        <>
+        <ol className="list-decimal pl-5 space-y-2">
+            <li>Install the connector and open any spreadsheet.</li>
 
-  {
-    group: "Formulas",
-    title: "FINQUAL",
-    description:
-      "Query any endpoint using a query string. Recommended when you want full flexibility over parameters.",
-    example: `FINQUAL("/profitability-ratios", "ticker=AAPL&start=2020&end=2025&quarter=false")`,
-    extra: (
-      <>
-        <p className="text-slate-400">
-          Syntax: <InlineCode>FINQUAL(endpoint, queryString)</InlineCode>
-        </p>
-        <p className="text-slate-400">
-          Optional: you can pass an API key as a third argument, but storing the key via the menu is recommended.
-        </p>
-      </>
-    ),
-  },
+            <li>
+            Get your API key (free one available{" "}
+            <Link
+                to="/register?tier=free"
+                className="text-blue-400 hover:text-blue-300 underline underline-offset-2"
+            >
+                here
+            </Link>
+            ) and set it in Google Sheets via{" "}
+            <InlineCode>Extensions → Finqual → Set API Key</InlineCode>.
+            </li>
 
-  {
-    group: "Formulas",
-    title: "FINQUALX",
-    description:
-      "Template-friendly helper for cell-driven models. Builds parameters automatically from common inputs.",
-    example: `FINQUALX("/profitability-ratios", "AAPL", 2020, 2025, FALSE)`,
-    extra: (
-      <>
-        <p className="text-slate-400">
-          Syntax: <InlineCode>FINQUALX(endpoint, ticker, startYear, endYear, quarter)</InlineCode>
-        </p>
-        <p className="text-slate-400">
-          Example with cells:{" "}
-          <InlineCode>
-            FINQUALX(endpointCell, tickerCell, startYearCell, endYearCell, quarterCell)
-          </InlineCode>
-        </p>
-        <p className="text-slate-500">
-          Quarter accepts TRUE/FALSE, true/false, 1/0, yes/no. Leaving it blank omits the parameter.
-        </p>
-      </>
+            <li>Enter a formula and the data will populate automatically.</li>
+        </ol>
+        </>
     ),
-  },
+    },
+
+
+    {
+    group: "Formulas",
+    title: "=FINQUAL",
+    description: "Query any endpoint using a query string. Best when you want full flexibility over parameters.",
+    example: `=FINQUAL("/profitability-ratios", "ticker=AAPL&start=2020&end=2025&quarter=false")`,
+    showParams: true,
+    paramsTitle: "Parameters",
+    params: [
+        { name: "endPoint", type: "string", desc: "API endpoint"},
+        { name: "queryString", type: "string", desc: "Endpoint query string parameters"},
+    ],
+    extra: (
+        <>
+        <p className="text-slate-400">
+            Syntax: <InlineCode>=FINQUAL(endPoint, queryString)</InlineCode>
+        </p>
+        </>
+    ),
+    },
+
+    {
+    group: "Formulas",
+    title: "=FINQUALX",
+    description: "Template-friendly helper for cell-driven models. Builds the query string for common inputs.",
+    example: `=FINQUALX("/income-statement", "AAPL", 2020, 2025, FALSE)`,
+    showParams: true,
+    paramsTitle: "Parameters",
+    params: [
+        { name: "endpoint", type: "string", desc: "Endpoint path (see API documentation for all endpoints)" },
+        { name: "ticker", type: "string", desc: "Ticker symbol" },
+        { name: "startYear", type: "number", desc: "Starting fiscal year" },
+        { name: "endYear", type: "number", desc: "Ending fiscal year" },
+        { name: "quarter", type: "boolean", desc: "Set to TRUE for quarterly data and FALSE for annual data" },
+    ],
+    extra: (
+        <>
+        <p className="text-slate-400">
+            Syntax: <InlineCode>=FINQUALX(endpoint, ticker, startYear, endYear, quarter)</InlineCode>
+        </p>
+        </>
+    ),
+    },
 
   {
     group: "Troubleshooting",
-    title: "API key not set",
-    description: "If a formula returns an error indicating a missing key, set it via the menu and retry.",
+    title: "Common issues",
+    description: "Most issues come down to API key setup, invalid inputs, or API errors.",
     body: (
       <>
-        <p>
-          Set your key via <InlineCode>Extensions → Finqual → Set API Key</InlineCode>, then re-run the formula.
+        <h3 className="text-lg font-semibold text-white">API key not set</h3>
+        <p className="text-slate-300">
+          If a formula returns an error about a missing key, set it via{" "}
+          <InlineCode>Extensions → Finqual → Set API Key</InlineCode> and retry.
         </p>
-      </>
-    ),
-  },
 
-  {
-    group: "Troubleshooting",
-    title: "HTTP errors",
-    description:
-      "If the API returns an error response, the formula outputs a small table to help debugging.",
-    body: (
-      <>
-        <p className="text-slate-400">The output table includes:</p>
+        <div className="border-t border-slate-800 my-6" />
+
+        <h3 className="text-lg font-semibold text-white">HTTP errors</h3>
+        <p className="text-slate-300">
+          If the API returns an error response, the formula outputs a small table to help debugging:
+        </p>
         <ul className="list-disc pl-5 text-slate-400 space-y-1">
           <li>Status code</li>
           <li>Requested URL</li>
           <li>Response body</li>
         </ul>
-      </>
-    ),
-  },
 
-  {
-    group: "Troubleshooting",
-    title: "No data returned",
-    description:
-      "Common causes include an invalid ticker, too narrow date range, or a quarterly/annual mismatch.",
-    body: (
-      <ul className="list-disc pl-5 text-slate-400 space-y-1">
-        <li>Verify the ticker symbol</li>
-        <li>Expand the year range</li>
-        <li>Toggle quarterly vs annual</li>
-      </ul>
+        <div className="border-t border-slate-800 my-6" />
+
+        <h3 className="text-lg font-semibold text-white">No data returned</h3>
+        <ul className="list-disc pl-5 text-slate-400 space-y-1">
+          <li>Verify the ticker symbol</li>
+          <li>Expand the year range</li>
+          <li>Toggle quarterly vs annual</li>
+        </ul>
+      </>
     ),
   },
 ];
@@ -250,10 +297,7 @@ export default function GoogleSheetsPage() {
       byGroup[item.group] = byGroup[item.group] || [];
       byGroup[item.group].push(item);
     }
-    return Object.keys(byGroup).map((title) => ({
-      title,
-      items: byGroup[title],
-    }));
+    return Object.keys(byGroup).map((title) => ({ title, items: byGroup[title] }));
   }, []);
 
   const [query, setQuery] = useState("");
@@ -264,9 +308,7 @@ export default function GoogleSheetsPage() {
       .map((g) => ({
         ...g,
         items: g.items.filter(
-          (i) =>
-            i.title.toLowerCase().includes(q) ||
-            i.description.toLowerCase().includes(q)
+          (i) => i.title.toLowerCase().includes(q) || i.description.toLowerCase().includes(q)
         ),
       }))
       .filter((g) => g.items.length > 0);
@@ -326,7 +368,7 @@ export default function GoogleSheetsPage() {
         <title>Finqual for Google Sheets | Spreadsheet Connector</title>
         <meta
           name="description"
-          content="Connector documentation for using Finqual inside Google Sheets. Learn how to set an API key and use FINQUAL and FINQUALX formulas."
+          content="Connector documentation for using Finqual inside Google Sheets. Setup, formulas, parameters, and troubleshooting."
         />
         <link rel="canonical" href="https://finqual.app/googlesheets" />
 
@@ -336,14 +378,14 @@ export default function GoogleSheetsPage() {
         <meta property="og:title" content="Finqual for Google Sheets | Spreadsheet Connector" />
         <meta
           property="og:description"
-          content="Docs for the Finqual spreadsheet connector: setup, formulas, and troubleshooting."
+          content="Docs for the Finqual spreadsheet connector: setup, formulas, parameters, and troubleshooting."
         />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Finqual for Google Sheets | Spreadsheet Connector" />
         <meta
           name="twitter:description"
-          content="Docs for the Finqual spreadsheet connector: setup, formulas, and troubleshooting."
+          content="Docs for the Finqual spreadsheet connector: setup, formulas, parameters, and troubleshooting."
         />
       </Helmet>
 
@@ -395,15 +437,6 @@ export default function GoogleSheetsPage() {
                     </div>
                   ))}
                 </nav>
-
-                <div className="mt-4 pt-4 border-t border-slate-800">
-                  <Link
-                    to="/docs"
-                    className="text-sm text-slate-300 hover:text-white underline underline-offset-4"
-                  >
-                    View API documentation
-                  </Link>
-                </div>
               </div>
             </div>
           </aside>
