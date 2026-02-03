@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import Footer from "./App";
 
 // Assumes you already have this in your codebase (like your DocsPage)
 function ContentWrapper({ children }) {
