@@ -104,50 +104,20 @@ function Callout({ title, children }) {
 }
 
 export default function GoogleSheetsPage() {
-  const SECTIONS = useMemo(
-    () => [
-      {
-        title: "Overview",
-        id: toId("Overview"),
-      },
-      {
-        title: "Getting started",
-        id: toId("Getting started"),
-      },
-      {
-        title: "FINQUAL formula",
-        id: toId("FINQUAL formula"),
-      },
-      {
-        title: "FINQUALX formula",
-        id: toId("FINQUALX formula"),
-      },
-      {
-        title: "Output formatting",
-        id: toId("Output formatting"),
-      },
-      {
-        title: "Supported data",
-        id: toId("Supported data"),
-      },
-      {
-        title: "Troubleshooting",
-        id: toId("Troubleshooting"),
-      },
-      {
-        title: "More examples",
-        id: toId("More examples"),
-      },
-    ],
-    []
-  );
+  // Keep this stable (no need to memoize a literal array)
+  const SECTIONS = [
+    { title: "Overview", id: toId("Overview") },
+    { title: "Getting started", id: toId("Getting started") },
+    { title: "Formulas", id: toId("Formulas") },
+    { title: "Troubleshooting", id: toId("Troubleshooting") },
+  ];
 
   const [query, setQuery] = useState("");
   const filteredSections = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return SECTIONS;
     return SECTIONS.filter((s) => s.title.toLowerCase().includes(q));
-  }, [SECTIONS, query]);
+  }, [query]); // SECTIONS is stable
 
   const [activeId, setActiveId] = useState(SECTIONS[0]?.id || "overview");
   const ignoreObserverRef = useRef(false);
@@ -194,7 +164,8 @@ export default function GoogleSheetsPage() {
       obs.disconnect();
       if (ignoreTimerRef.current) window.clearTimeout(ignoreTimerRef.current);
     };
-  }, [SECTIONS]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // SECTIONS is stable, observe once
 
   return (
     <ContentWrapper>
@@ -205,7 +176,6 @@ export default function GoogleSheetsPage() {
           content="Use Finqual in Google Sheets to retrieve clean, normalized fundamental financial data with simple formulas. Learn how to set an API key and use FINQUAL and FINQUALX."
         />
         <link rel="canonical" href="https://finqual.app/googlesheets" />
-
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Finqual" />
         <meta property="og:url" content="https://finqual.app/googlesheets" />
@@ -214,7 +184,6 @@ export default function GoogleSheetsPage() {
           property="og:description"
           content="Retrieve income statements, balance sheets, cash flows, and ratios in Sheets using FINQUAL and FINQUALX."
         />
-
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Finqual for Google Sheets | Spreadsheet Connector" />
         <meta
@@ -227,7 +196,7 @@ export default function GoogleSheetsPage() {
         <h1 className="text-3xl font-semibold text-white mb-2">Finqual for Google Sheets</h1>
         <p className="text-slate-300 mb-10 max-w-3xl">
           A spreadsheet connector backed by Finqual, a third-party financial data service, that allows users to retrieve
-          clean, normalized fundamental financial data using simple formulas. Use the sidebar to jump between sections.
+          clean, normalized fundamental financial data using simple formulas.
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-10">
@@ -286,14 +255,12 @@ export default function GoogleSheetsPage() {
                 dashboards.
               </p>
 
-              <Callout title="Two ways to use formulas">
-                <p>
-                  <InlineCode>FINQUAL</InlineCode> is the flexible “engine” for any endpoint and any query parameters.
-                </p>
-                <p>
-                  <InlineCode>FINQUALX</InlineCode> is the spreadsheet-friendly helper for templates and cell-driven
-                  inputs.
-                </p>
+              <Callout title="What you get">
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>Clean, normalized fundamentals</li>
+                  <li>Structured tables returned directly into your sheet</li>
+                  <li>Works well for valuation models, screens, and dashboards</li>
+                </ul>
               </Callout>
             </SectionCard>
 
@@ -303,135 +270,65 @@ export default function GoogleSheetsPage() {
                 <li>
                   Set your API key once via <InlineCode>Extensions → Finqual → Set API Key</InlineCode>.
                 </li>
-                <li>Use the formulas below to retrieve data into your sheet.</li>
+                <li>Enter a formula and the data will populate into the sheet.</li>
               </ol>
 
               <Callout title="API key storage">
-                <p>
-                  Your key is stored per user and does not need to be placed in cells when using the recommended
-                  workflow.
-                </p>
+                <p>Your key is stored per user, so you don’t need to place it in cells.</p>
               </Callout>
             </SectionCard>
 
-            <SectionCard id={toId("FINQUAL formula")} title="FINQUAL formula">
-              <p>
-                Use <InlineCode>FINQUAL</InlineCode> to retrieve data from any Finqual endpoint using a query string.
-              </p>
+            <SectionCard id={toId("Formulas")} title="Formulas">
+              <Callout title="FINQUAL (flexible)">
+                <p>
+                  Use <InlineCode>FINQUAL</InlineCode> to query any endpoint with a query string.
+                </p>
 
-              <div className="space-y-2">
-                <div className="text-xs uppercase tracking-wide text-slate-500">Syntax</div>
-                <div>
-                  <InlineCode>FINQUAL(endpoint, queryString)</InlineCode>
+                <div className="space-y-2">
+                  <div className="text-xs uppercase tracking-wide text-slate-500">Syntax</div>
+                  <div>
+                    <InlineCode>FINQUAL(endpoint, queryString)</InlineCode>
+                  </div>
                 </div>
-              </div>
 
-              <div className="space-y-2">
-                <div className="text-xs uppercase tracking-wide text-slate-500">Example</div>
-                <div>
-                  <InlineCode>
-                    FINQUAL("/profitability-ratios", "ticker=AAPL&amp;start=2020&amp;end=2025&amp;quarter=false")
-                  </InlineCode>
+                <div className="space-y-2">
+                  <div className="text-xs uppercase tracking-wide text-slate-500">Example</div>
+                  <div>
+                    <InlineCode>
+                      FINQUAL("/profitability-ratios", "ticker=AAPL&amp;start=2020&amp;end=2025&amp;quarter=false")
+                    </InlineCode>
+                  </div>
                 </div>
-              </div>
 
-              <Callout title="Optional: pass the API key in the formula">
-                <p>
-                  If needed, you can pass a third argument, but setting the key in the menu is recommended.
-                </p>
-                <p>
-                  <InlineCode>
-                    FINQUAL("/profitability-ratios", "ticker=AAPL&amp;start=2020&amp;end=2025&amp;quarter=false",
-                    "YOUR_API_KEY")
-                  </InlineCode>
+                <p className="text-slate-400 text-sm">
+                  Optional: you can pass an API key as a third argument, but setting it in the menu is recommended.
                 </p>
               </Callout>
 
-              <Callout title="When to prefer FINQUAL">
-                <ul className="list-disc pl-5 space-y-1">
-                  <li>Using endpoints beyond the common template fields</li>
-                  <li>Adding custom parameters not covered by FINQUALX</li>
-                  <li>Debugging requests (you can see parameters more explicitly)</li>
-                </ul>
-              </Callout>
-            </SectionCard>
+              <Callout title="FINQUALX (template-friendly)">
+                <p>
+                  Use <InlineCode>FINQUALX</InlineCode> for cell-driven templates. It builds the query string for common
+                  inputs (ticker, year range, annual vs quarterly).
+                </p>
 
-            <SectionCard id={toId("FINQUALX formula")} title="FINQUALX formula">
-              <p>
-                <InlineCode>FINQUALX</InlineCode> is designed for spreadsheet templates and cell-driven inputs. It builds
-                the query string for you using common inputs: ticker, year range, and quarterly vs annual.
-              </p>
-
-              <div className="space-y-2">
-                <div className="text-xs uppercase tracking-wide text-slate-500">Syntax</div>
-                <div>
-                  <InlineCode>FINQUALX(endpoint, ticker, startYear, endYear, quarter)</InlineCode>
+                <div className="space-y-2">
+                  <div className="text-xs uppercase tracking-wide text-slate-500">Syntax</div>
+                  <div>
+                    <InlineCode>FINQUALX(endpoint, ticker, startYear, endYear, quarter)</InlineCode>
+                  </div>
                 </div>
-              </div>
 
-              <div className="space-y-2">
-                <div className="text-xs uppercase tracking-wide text-slate-500">Example</div>
-                <div>
-                  <InlineCode>FINQUALX("/profitability-ratios", "AAPL", 2020, 2025, FALSE)</InlineCode>
+                <div className="space-y-2">
+                  <div className="text-xs uppercase tracking-wide text-slate-500">Example</div>
+                  <div>
+                    <InlineCode>FINQUALX("/profitability-ratios", "AAPL", 2020, 2025, FALSE)</InlineCode>
+                  </div>
                 </div>
-              </div>
 
-              <Callout title="Template-friendly usage">
-                <p>
-                  FINQUALX can reference input cells so a model can be reused across tickers and time ranges.
-                </p>
-                <p>
-                  <InlineCode>FINQUALX(endpointCell, tickerCell, startYearCell, endYearCell, quarterCell)</InlineCode>
+                <p className="text-slate-400 text-sm">
+                  Quarter accepts TRUE/FALSE, true/false, 1/0, yes/no. Blank omits the parameter.
                 </p>
               </Callout>
-
-              <Callout title="Quarter input">
-                <p>Accepts TRUE/FALSE, true/false, 1/0, yes/no. Blank values omit the quarter parameter.</p>
-              </Callout>
-            </SectionCard>
-
-            <SectionCard id={toId("Output formatting")} title="Output formatting">
-              <p>
-                Finqual automatically converts API responses into structured spreadsheet tables. Depending on the
-                endpoint, you may see:
-              </p>
-              <ul className="list-disc pl-5 space-y-1">
-                <li>Period-based tables (periods as columns, metrics as rows)</li>
-                <li>Row-based tables (records with a header row)</li>
-                <li>Key/value summaries for simple responses</li>
-              </ul>
-
-              <Callout title="Tip">
-                <p>
-                  Keep raw Finqual outputs in a dedicated tab (for example, “Data”) and reference them from your model
-                  tabs (for example, “DCF”, “Ratios”, “Dashboard”).
-                </p>
-              </Callout>
-            </SectionCard>
-
-            <SectionCard id={toId("Supported data")} title="Supported data">
-              <p>Common categories available through the connector include:</p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <Callout title="Financial statements">
-                  <ul className="list-disc pl-5 space-y-1">
-                    <li>Income statements</li>
-                    <li>Balance sheets</li>
-                    <li>Cash flow statements</li>
-                  </ul>
-                </Callout>
-
-                <Callout title="Financial ratios">
-                  <ul className="list-disc pl-5 space-y-1">
-                    <li>Profitability ratios</li>
-                    <li>Liquidity ratios</li>
-                  </ul>
-                </Callout>
-              </div>
-
-              <p className="text-sm text-slate-400">
-                For a full list of endpoints and parameters, use the API documentation.
-              </p>
             </SectionCard>
 
             <SectionCard id={toId("Troubleshooting")} title="Troubleshooting">
@@ -455,26 +352,6 @@ export default function GoogleSheetsPage() {
                   <li>Expand the year range</li>
                   <li>Try switching quarter between TRUE and FALSE</li>
                 </ul>
-              </Callout>
-            </SectionCard>
-
-            <SectionCard id={toId("More examples")} title="More examples">
-              <p>
-                For more detailed information on formulas, see{" "}
-                <a
-                  href="https://finqual.app/googlesheets"
-                  className="text-blue-300 hover:text-blue-200 underline underline-offset-4"
-                >
-                  finqual.app/googlesheets
-                </a>
-                .
-              </p>
-
-              <Callout title="Next steps">
-                <p>
-                  If you’re building a model template, start with <InlineCode>FINQUALX</InlineCode> and input cells.
-                  If you need advanced parameters or new endpoints, switch to <InlineCode>FINQUAL</InlineCode>.
-                </p>
               </Callout>
             </SectionCard>
           </div>
