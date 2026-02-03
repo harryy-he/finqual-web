@@ -1066,6 +1066,15 @@ function RegisterPage() {
               >
                 View pricing
               </button>
+
+              <button
+                type="button"
+                onClick={() => navigate(-1)}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-blue-900 hover:bg-slate-700 text-white font-medium transition"
+              >
+                ← Back
+              </button>
+
             </div>
 
             {status === 'error' && (
