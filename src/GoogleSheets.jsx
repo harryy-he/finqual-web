@@ -278,73 +278,90 @@ export default function GoogleSheetsPage() {
               </Callout>
             </SectionCard>
 
+            {/* Formulas section */}
             <SectionCard id={toId("Formulas")} title="Formulas">
-              <Callout title="FINQUAL (flexible)">
-                <p>
-                  Use <InlineCode>FINQUAL</InlineCode> to query any endpoint with a query string.
-                </p>
+            <h3 className="text-lg font-semibold text-white">FINQUAL</h3>
+            <p>
+                Use <InlineCode>FINQUAL</InlineCode> to retrieve data from any endpoint using a query string.
+            </p>
 
-                <div className="space-y-2">
-                  <div className="text-xs uppercase tracking-wide text-slate-500">Syntax</div>
-                  <div>
-                    <InlineCode>FINQUAL(endpoint, queryString)</InlineCode>
-                  </div>
-                </div>
+            <p className="text-slate-400">
+                Syntax:
+                <br />
+                <InlineCode>FINQUAL(endpoint, queryString)</InlineCode>
+            </p>
 
-                <div className="space-y-2">
-                  <div className="text-xs uppercase tracking-wide text-slate-500">Example</div>
-                  <div>
-                    <InlineCode>
-                      FINQUAL("/profitability-ratios", "ticker=AAPL&amp;start=2020&amp;end=2025&amp;quarter=false")
-                    </InlineCode>
-                  </div>
-                </div>
-              </Callout>
+            <p className="text-slate-400">
+                Example:
+                <br />
+                <InlineCode>
+                FINQUAL("/profitability-ratios", "ticker=AAPL&start=2020&end=2025&quarter=false")
+                </InlineCode>
+            </p>
 
-              <Callout title="FINQUALX (template-friendly)">
-                <p>
-                  Use <InlineCode>FINQUALX</InlineCode> for cell-driven templates. It builds the query string for common
-                  inputs (ticker, year range, annual vs quarterly).
-                </p>
+            <p className="text-slate-400">
+                You can optionally pass an API key as a third argument, but storing it via the menu is recommended.
+            </p>
 
-                <div className="space-y-2">
-                  <div className="text-xs uppercase tracking-wide text-slate-500">Syntax</div>
-                  <div>
-                    <InlineCode>FINQUALX(endpoint, ticker, startYear, endYear, quarter)</InlineCode>
-                  </div>
-                </div>
+            <div className="border-t border-slate-800 my-6" />
 
-                <div className="space-y-2">
-                  <div className="text-xs uppercase tracking-wide text-slate-500">Example</div>
-                  <div>
-                    <InlineCode>FINQUALX("/profitability-ratios", "AAPL", 2020, 2025, FALSE)</InlineCode>
-                  </div>
-                </div>
-              </Callout>
+            <h3 className="text-lg font-semibold text-white">FINQUALX</h3>
+            <p>
+                <InlineCode>FINQUALX</InlineCode> is designed for spreadsheet templates and cell-driven models.
+                It builds the query string automatically using common inputs.
+            </p>
+
+            <p className="text-slate-400">
+                Syntax:
+                <br />
+                <InlineCode>FINQUALX(endpoint, ticker, startYear, endYear, quarter)</InlineCode>
+            </p>
+
+            <p className="text-slate-400">
+                Example:
+                <br />
+                <InlineCode>FINQUALX("/profitability-ratios", "AAPL", 2020, 2025, FALSE)</InlineCode>
+            </p>
+
+            <p className="text-slate-400">
+                Quarter accepts TRUE/FALSE, true/false, 1/0, yes/no. Leaving it blank removes the parameter.
+            </p>
             </SectionCard>
 
+            {/* Troubleshooting section */}
             <SectionCard id={toId("Troubleshooting")} title="Troubleshooting">
-              <Callout title="API key not set">
-                <p>
-                  If you see an error indicating the key is missing, set it via{" "}
-                  <InlineCode>Extensions → Finqual → Set API Key</InlineCode> and retry the formula.
-                </p>
-              </Callout>
 
-              <Callout title="HTTP error response">
-                <p>
-                  If the API returns an error code, the formula returns a small table including the status code, the
-                  requested URL, and the response body to help with debugging.
-                </p>
-              </Callout>
+            <h3 className="text-lg font-semibold text-white">API key not set</h3>
+            <p className="text-slate-300">
+                If the formula returns an error indicating the key is missing, set your key via:
+            </p>
 
-              <Callout title="No data returned">
-                <ul className="list-disc pl-5 space-y-1">
-                  <li>Verify the ticker symbol</li>
-                  <li>Expand the year range</li>
-                  <li>Try switching quarter between TRUE and FALSE</li>
-                </ul>
-              </Callout>
+            <p className="text-slate-400">
+                <InlineCode>Extensions → Finqual → Set API Key</InlineCode>
+            </p>
+
+            <div className="border-t border-slate-800 my-6" />
+
+            <h3 className="text-lg font-semibold text-white">HTTP errors</h3>
+            <p className="text-slate-300">
+                When the API returns an error response, the formula outputs a small table containing:
+            </p>
+
+            <ul className="list-disc pl-5 text-slate-400 space-y-1">
+                <li>Status code</li>
+                <li>Requested URL</li>
+                <li>Response body</li>
+            </ul>
+
+            <div className="border-t border-slate-800 my-6" />
+
+            <h3 className="text-lg font-semibold text-white">No data returned</h3>
+            <ul className="list-disc pl-5 text-slate-400 space-y-1">
+                <li>Check the ticker symbol</li>
+                <li>Expand the year range</li>
+                <li>Toggle quarterly vs annual</li>
+            </ul>
+
             </SectionCard>
           </div>
         </div>
