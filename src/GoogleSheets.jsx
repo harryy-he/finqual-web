@@ -183,31 +183,42 @@ function SheetsDocCard({ item }) {
 
 const SHEETS_ITEMS = [
     {
-    group: "Setup",
-    title: "Getting started",
-    description: "Install the connector, then get a free API key and save it once per user.",
-    body: (
+      group: "Setup",
+      title: "Getting started",
+      description: "Install the connector, then get a free API key and save it once per user.",
+      body: (
         <>
-        <ol className="list-decimal pl-5 space-y-2">
-            <li>Install the connector and open any spreadsheet.</li>
+          <ol className="list-decimal pl-5 space-y-2">
+            <li>
+              Install the connector from the Google Workspace Marketplace{" "}
+              <a
+                href="https://workspace.google.com/marketplace/app/finqual/218031317945"
+                target="_blank"
+                rel="noreferrer"
+                className="text-blue-400 hover:text-blue-300 underline underline-offset-2"
+              >
+                here
+              </a>{" "}
+              and open any spreadsheet.
+            </li>
 
             <li>
-            Get your API key (free one available{" "}
-            <Link
+              Get your API key (free one available{" "}
+              <Link
                 to="/register?tier=free"
                 className="text-blue-400 hover:text-blue-300 underline underline-offset-2"
-            >
+              >
                 here
-            </Link>
-            ) and set it in Google Sheets via{" "}
-            <InlineCode>Extensions → Finqual → Set API Key</InlineCode>.
+              </Link>
+              ) and set it in Google Sheets via{" "}
+              <InlineCode>Extensions → Finqual → Set API Key</InlineCode>.
             </li>
 
             <li>Enter a formula and the data will populate automatically.</li>
-        </ol>
+          </ol>
         </>
-    ),
-    },
+      ),
+    }
 
     
     {
