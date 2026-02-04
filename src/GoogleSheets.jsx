@@ -218,8 +218,7 @@ const SHEETS_ITEMS = [
           </ol>
         </>
       ),
-    }
-
+    },
     
     {
     group: "Formulas",
