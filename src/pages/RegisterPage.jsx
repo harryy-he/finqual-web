@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Helmet } from "react-helmet-async";
 import ContentWrapper from '../components/layout/ContentWrapper';
 import { FREE_API_ENDPOINT, PRO_CHECKOUT_ENDPOINT, isValidEmail } from '../utils/constants';
+import SuccessData from '../data/successData';
 
 function RegisterPage() {
   const location = useLocation();
@@ -20,6 +21,7 @@ function RegisterPage() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
   const [errorMsg, setErrorMsg] = useState('');
+  const [apiKey, setApiKey] = useState("");
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -35,17 +37,28 @@ function RegisterPage() {
     setStatus('loading');
 
     if (tier === 'free') {
-      // Free tier: fire-and-forget (CORS can block reads). Backend emails the key.
       try {
-        await fetch(FREE_API_ENDPOINT + '?to_email=' + encodeURIComponent(cleanEmail), {
-          method: 'POST',
-          cache: 'no-store',
-          mode: 'no-cors'
+        // send email as query param
+        const res = await fetch(`${FREE_API_ENDPOINT}?to_email=${encodeURIComponent(cleanEmail)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" } // optional, can be omitted
         });
-      } catch {
-        // Ignore; request may still reach the server.
+
+        if (!res.ok) {
+          const body = await res.text().catch(() => "");
+          throw new Error(`Failed to get API key (${res.status}): ${body}`);
+        }
+
+        const data = await res.json(); // { ok: true, api_key: "..." }
+        const apiKey = data.api_key;
+        setApiKey(apiKey);
+        setStatus("success"); // show success message
+
+      } catch (err) {
+        setStatus("error");
+        setErrorMsg(err.message || "Unable to generate API key.");
       }
-      setStatus('success');
+
       return;
     }
 
@@ -177,13 +190,18 @@ function RegisterPage() {
               </div>
             )}
 
-            {status === 'success' && (
-              <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4">
-                <div className="text-emerald-200 font-semibold mb-2">Success</div>
-                <p className="text-slate-200 text-sm">
-                  Your API key has been generated and emailed to <span className="font-semibold">{email}</span>.
-                </p>
-              </div>
+            {status === 'success' && apiKey && (
+              <>
+                <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4">
+                  <div className="text-emerald-200 font-semibold mb-2">Success</div>
+                  <p className="text-slate-200 text-sm">
+                    Your API key has been generated and emailed to{" "}
+                    <span className="font-semibold">{email}</span>.
+                  </p>
+                </div>
+
+                <SuccessData apiKey = {apiKey}/>
+              </>
             )}
 
             {status === 'loading' && tier !== 'free' && (

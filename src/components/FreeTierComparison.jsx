@@ -12,7 +12,7 @@ function FreeTierComparison() {
       </p>
 
       <div className="overflow-x-auto">
-        <table className="w-full table-fixed text-center text-xs border-separate border-spacing-0">
+        <table className="w-full table-fixed text-center text-sm border-separate border-spacing-0">
 
           <thead>
             <tr>
@@ -38,7 +38,7 @@ function FreeTierComparison() {
             <tr className="group border-t border-slate-800">
               <td className="p-4 text-left w-1/4">
                 <div className="font-semibold text-white">Executive buying & selling</div>
-                <div className="text-xs text-slate-500 mt-1">
+                <div className="text-s text-slate-500 mt-1">
                   See when insiders put real money on the line
                 </div>
               </td>
@@ -52,7 +52,7 @@ function FreeTierComparison() {
             <tr className="group border-t border-slate-800 bg-slate-900/40">
               <td className="p-4 text-left w-1/4">
                 <div className="font-semibold text-white">Institutional holdings (13F)</div>
-                <div className="text-xs text-slate-500 mt-1">
+                <div className="text-s text-slate-500 mt-1">
                   Track hedge funds & major investors
                 </div>
               </td>
@@ -67,7 +67,7 @@ function FreeTierComparison() {
             <tr className="group border-t border-slate-800">
               <td className="p-4 text-left w-1/4">
                 <div className="font-semibold text-white">Full financial statements</div>
-                <div className="text-xs text-slate-500 mt-1">
+                <div className="text-s text-slate-500 mt-1">
                   Income, balance sheet & cash flow data
                 </div>
               </td>
@@ -82,7 +82,7 @@ function FreeTierComparison() {
             <tr className="group border-t border-slate-800 bg-slate-900/40">
               <td className="p-4 text-left w-1/4">
                 <div className="font-semibold text-white">Free API calls / day</div>
-                <div className="text-xs text-slate-500 mt-1">
+                <div className="text-s text-slate-500 mt-1">
                   No credit card required
                 </div>
               </td>
@@ -102,7 +102,7 @@ function FreeTierComparison() {
         <p className="text-emerald-400 font-semibold mb-2 text-lg">
           Follow the smart money — not just the price chart.
         </p>
-        <p className="text-slate-400 mb-6 text-sm">
+        <p className="text-slate-400 mb-6 text-m">
           Start free. No credit card. Instant access.
         </p>
 
