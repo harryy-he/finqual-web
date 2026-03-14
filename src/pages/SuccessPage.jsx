@@ -10,7 +10,7 @@ function SuccessPage() {
 
   const [status, setStatus] = useState("loading");
   const [apiKey, setApiKey] = useState("");
-  const [email, setEmail] = useState("");
+  const [rawData, setRawData] = useState(""); // store raw response
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -26,13 +26,12 @@ function SuccessPage() {
         const res = await fetch(`${PRO_SUCCESS_ENDPOINT}${sessionId}`);
         if (!res.ok) throw new Error(`HTTP error ${res.status}`);
 
-        // parse JSON response
-        const data = await res.json();
-        setRawData(JSON.stringify(data, null, 2)); // optional, for debugging
+        // read as text since backend returns plain string
+        const key = await res.text();
+        setRawData(key);
 
-        if (data.api_key && data.email) {
-          setApiKey(data.api_key);
-          setEmail(data.email);
+        if (key) {
+          setApiKey(key);
           setStatus("success");
         } else {
           setStatus("error");
@@ -75,13 +74,12 @@ function SuccessPage() {
           </p>
         )}
 
-        {status === "success" && apiKey && email && (
+        {status === "success" && apiKey && (
           <>
             <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4 mb-4">
               <div className="text-emerald-200 font-semibold mb-2">Success</div>
               <p className="text-slate-200 text-sm">
-                Your API key has been generated and emailed to{" "}
-                <span className="font-semibold">{email}</span>.
+                Your API key has been generated, please check your email.
               </p>
             </div>
 
