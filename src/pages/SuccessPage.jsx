@@ -6,12 +6,11 @@ import SuccessData from "../data/successData";
 import { PRO_SUCCESS_ENDPOINT } from '../utils/constants';
 
 function SuccessPage() {
-
   const location = useLocation();
 
   const [status, setStatus] = useState("loading");
   const [apiKey, setApiKey] = useState("");
-  const [rawData, setRawData] = useState("TEST"); // <-- store raw response for debugging
+  const [rawData, setRawData] = useState(""); // store raw response
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -23,26 +22,25 @@ function SuccessPage() {
     }
 
     const fetchKey = async () => {
-      let attempts = 0;
-      while (attempts < 5) {
-        try {
-          const res = await fetch(`${PRO_SUCCESS_ENDPOINT}${sessionId}`);
-          const data = await res.json();
-          
-          setRawData(data); // <-- store the raw JSON
+      try {
+        const res = await fetch(`${PRO_SUCCESS_ENDPOINT}${sessionId}`);
+        if (!res.ok) throw new Error(`HTTP error ${res.status}`);
 
-          if (data.api_key) {
-            setApiKey(data.api_key);
-            setStatus("success");
-            return;
-          }
-        } catch (err) {
-          console.error(err);
+        // read as text since backend returns plain string
+        const key = await res.text();
+        setRawData(key);
+
+        if (key) {
+          setApiKey(key);
+          setStatus("success");
+        } else {
+          setStatus("error");
         }
-        attempts++;
-        await new Promise(r => setTimeout(r, 1000));
+      } catch (err) {
+        console.error(err);
+        setRawData(err.toString());
+        setStatus("error");
       }
-      setStatus("error");
     };
 
     fetchKey();
@@ -60,7 +58,6 @@ function SuccessPage() {
       </Helmet>
 
       <div className="max-w-3xl mx-auto text-center">
-
         <h1 className="text-3xl font-semibold text-white mb-3">
           Payment successful
         </h1>
@@ -80,19 +77,14 @@ function SuccessPage() {
         {status === "success" && (
           <>
             <p className="text-slate-300 mb-6">
-            Thanks for subscribing! Your API key will be generated automatically and emailed to you shortly.
-            If there are any issues, please do not hesitate to email me at finqual.app@gmail.com
+              Thanks for subscribing! Your API key has been generated.
             </p>
 
             <SuccessData apiKey={apiKey} />
-          </>
-        )}
 
-        {rawData && (
-          <div className="bg-slate-800/40 border border-slate-700 rounded-xl p-4 mt-6 text-left text-sm text-slate-200">
-            <strong>DEBUG: Raw response JSON</strong>
-            <pre>{JSON.stringify(rawData, null, 2)}</pre>
-          </div>
+            {/* Show raw API key for debugging */}
+            <pre className="text-xs text-slate-400 mt-4 bg-slate-800 p-2 rounded">{rawData}</pre>
+          </>
         )}
 
         <div className="flex flex-col sm:flex-row justify-center gap-4 mt-8">
@@ -110,7 +102,6 @@ function SuccessPage() {
             Back to pricing
           </Link>
         </div>
-
       </div>
     </ContentWrapper>
   );
