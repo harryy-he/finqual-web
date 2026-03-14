@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import ContentWrapper from "../components/layout/ContentWrapper";
 import SuccessData from "../data/successData";
-import { SUCCESS_CHECKOUT } from '../utils/constants';
+import { PRO_SUCCESS_ENDPOINT } from '../utils/constants';
 
 function SuccessPage() {
 
@@ -11,6 +11,7 @@ function SuccessPage() {
 
   const [status, setStatus] = useState("loading");
   const [apiKey, setApiKey] = useState("");
+  const [rawData, setRawData] = useState("TEST"); // <-- store raw response for debugging
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -25,17 +26,21 @@ function SuccessPage() {
       let attempts = 0;
       while (attempts < 5) {
         try {
-          const res = await fetch(`${SUCCESS_CHECKOUT}?session_id=${sessionId}`);
-          if (!res.ok) throw new Error();
+          const res = await fetch(`${PRO_SUCCESS_ENDPOINT}${sessionId}`);
           const data = await res.json();
+          
+          setRawData(data); // <-- store the raw JSON
+
           if (data.api_key) {
             setApiKey(data.api_key);
             setStatus("success");
             return;
           }
-        } catch {}
+        } catch (err) {
+          console.error(err);
+        }
         attempts++;
-        await new Promise(r => setTimeout(r, 1000)); // wait 1 second
+        await new Promise(r => setTimeout(r, 1000));
       }
       setStatus("error");
     };
@@ -81,6 +86,13 @@ function SuccessPage() {
 
             <SuccessData apiKey={apiKey} />
           </>
+        )}
+
+        {rawData && (
+          <div className="bg-slate-800/40 border border-slate-700 rounded-xl p-4 mt-6 text-left text-sm text-slate-200">
+            <strong>DEBUG: Raw response JSON</strong>
+            <pre>{JSON.stringify(rawData, null, 2)}</pre>
+          </div>
         )}
 
         <div className="flex flex-col sm:flex-row justify-center gap-4 mt-8">
