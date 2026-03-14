@@ -22,25 +22,22 @@ function SuccessPage() {
     }
 
     const fetchKey = async () => {
-      try {
-        const res = await fetch(
-          `${SUCCESS_CHECKOUT}${sessionId}`
-        );
-
-        if (!res.ok) throw new Error();
-
-        const data = await res.json();
-
-        if (data.api_key) {
-          setApiKey(data.api_key);
-          setStatus("success");
-        } else {
-          throw new Error();
-        }
-
-      } catch {
-        setStatus("error");
+      let attempts = 0;
+      while (attempts < 5) {
+        try {
+          const res = await fetch(`${SUCCESS_CHECKOUT}?session_id=${sessionId}`);
+          if (!res.ok) throw new Error();
+          const data = await res.json();
+          if (data.api_key) {
+            setApiKey(data.api_key);
+            setStatus("success");
+            return;
+          }
+        } catch {}
+        attempts++;
+        await new Promise(r => setTimeout(r, 1000)); // wait 1 second
       }
+      setStatus("error");
     };
 
     fetchKey();
