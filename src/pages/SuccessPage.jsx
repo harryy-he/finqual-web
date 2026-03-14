@@ -77,7 +77,7 @@ function SuccessPage() {
         {status === "success" && apiKey && (
           <>
             <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4 mb-4">
-              <div className="text-emerald-200 font-semibold mb-2">Success</div>
+              <div className="text-emerald-200 font-semibold mb-4">Success!</div>
               <p className="text-slate-200 text-sm">
                 Your API key has been generated, please check your email.
               </p>
