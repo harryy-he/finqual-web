@@ -81,9 +81,6 @@ function SuccessPage() {
             </p>
 
             <SuccessData apiKey={apiKey} />
-
-            {/* Show raw API key for debugging */}
-            <pre className="text-xs text-slate-400 mt-4 bg-slate-800 p-2 rounded">{rawData}</pre>
           </>
         )}
 
