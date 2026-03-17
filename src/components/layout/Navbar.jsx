@@ -21,6 +21,10 @@ export default function Navbar() {
         <Link to="/pricing" className="hover:text-blue-400 transition px-2">
           Pricing
         </Link>
+        <span className="border-l border-slate-700 h-5" />
+        <Link to="/gallery" className="hover:text-blue-400 transition px-2">
+          Gallery
+        </Link>
       </div>
       <div className="w-12" />
     </nav>

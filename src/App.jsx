@@ -17,6 +17,7 @@ import RegisterPage from './pages/RegisterPage';
 import SuccessPage from './pages/SuccessPage';
 import TermsPage from './pages/TermsPage';
 import PrivacyPage from './pages/PrivacyPage';
+import GalleryPage from './pages/GalleryPage';
 
 export default function App() {
   const [consent, setConsent] = useState(null);
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="/docs/:slug" element={<DocsEndpointPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/googlesheets" element={<GoogleSheetsPage />} />
+        <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/success" element={<SuccessPage />} />
         <Route path="/terms" element={<TermsPage />} />
