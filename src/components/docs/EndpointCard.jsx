@@ -17,6 +17,7 @@ export default function EndpointCard({ ep, ParamsTable }) {
     const start = 2020;
     const end = 2025;
     const quarter = false;
+    const pythonQuarter = "False";
     const period = is13F ? 2 : "1m";
 
     // =========================
@@ -56,7 +57,7 @@ API_KEY = "YOUR_API_KEY"
 TICKER = "${ticker}"
 START = ${start}
 END = ${end}
-QUARTER = ${quarter}
+QUARTER = ${pythonQuarter}
 
 url = f"${baseUrl}?ticker={TICKER}&start={START}&end={END}&quarter={QUARTER}&api_key={API_KEY}"
 
