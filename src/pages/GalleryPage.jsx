@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import ContentWrapper from '../components/layout/ContentWrapper';
+import GraphingTutorialPage from '../components/gallery/graphing/GraphingTutorial';
 
 function GalleryPage() {
   return (
