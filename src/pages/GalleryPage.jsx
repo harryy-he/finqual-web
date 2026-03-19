@@ -1,7 +1,5 @@
 import { Helmet } from "react-helmet-async";
 import ContentWrapper from '../components/layout/ContentWrapper';
-import RevenueNetIncomeChart from '../components/gallery/RevenueNetIncomeChart';
-import BerkshirePositions from '../components/gallery/BerkshirePositions';
 
 function GalleryPage() {
   return (
