@@ -25,9 +25,7 @@ export default function GraphingTutorialPage() {
 
         {/* Step 1: Setup */}
         <h2 className="text-2xl font-semibold text-white mt-8">Step 1: Setup</h2>
-        <p className="text-slate-300">
-          Install the required packages and import them:
-        </p>
+        <p className="text-slate-300">Install the required packages and import them:</p>
         <SyntaxHighlighter language="bash" style={vsDark}>
 {`pip install pandas matplotlib requests`}
         </SyntaxHighlighter>
@@ -90,23 +88,22 @@ years = df_b.index`}
         {/* Step 4: Assets vs Liabilities */}
         <h2 className="text-2xl font-semibold text-white mt-8">Step 4: Assets vs Liabilities</h2>
         <SyntaxHighlighter language="python" style={vsDark}>
-        {`fig, ax = plt.subplots(figsize=(11,6))
+{`fig, ax = plt.subplots(figsize=(11,6))
 
-        ax.bar(years - 0.2, df_b["Assets"], width=0.4)
-        ax.bar(years + 0.2, df_b["Liabilities"], width=0.4)
+ax.bar(years - 0.2, df_b["Assets"], width=0.4)
+ax.bar(years + 0.2, df_b["Liabilities"], width=0.4)
 
-        ax.set_title(f"{TICKER} Total Assets vs Total Liabilities", loc="left")
-        ax.set_ylabel("Billions USD")
-        ax.set_xlabel("Year")
-        ax.grid(axis="y", linestyle="--", alpha=0.4)
-        ax.spines["top"].set_visible(False)
-        ax.spines["right"].set_visible(False)
-        ax.legend(["Total Assets", "Total Liabilities"], frameon=False)
+ax.set_title(f"{TICKER} Total Assets vs Total Liabilities", loc="left")
+ax.set_ylabel("Billions USD")
+ax.set_xlabel("Year")
+ax.grid(axis="y", linestyle="--", alpha=0.4)
+ax.spines["top"].set_visible(False)
+ax.spines["right"].set_visible(False)
+ax.legend(["Total Assets", "Total Liabilities"], frameon=False)
 
-        plt.tight_layout()
-        plt.show()`}
+plt.tight_layout()
+plt.show()`}
         </SyntaxHighlighter>
-        <img src="/images/assets_vs_liabilities.png" alt="Assets vs Liabilities" />
 
         {/* Step 5: Operating Margin */}
         <h2 className="text-2xl font-semibold text-white mt-8">Step 5: Operating Margin</h2>
@@ -125,7 +122,6 @@ ax.spines["right"].set_visible(False)
 plt.tight_layout()
 plt.show()`}
         </SyntaxHighlighter>
-        <img src="/images/operating_margin.png" alt="Operating Margin" />
 
         {/* Step 6: Net Income vs Operating Cash Flow */}
         <h2 className="text-2xl font-semibold text-white mt-8">Step 6: Net Income vs Operating Cash Flow</h2>
@@ -146,7 +142,6 @@ ax.legend(["Net Income", "Operating Cash Flow"], frameon=False)
 plt.tight_layout()
 plt.show()`}
         </SyntaxHighlighter>
-        <img src="/images/netincome_vs_ocf.png" alt="Net Income vs Operating Cash Flow" />
 
         {/* Step 7: Operating Cash Flow Margin */}
         <h2 className="text-2xl font-semibold text-white mt-8">Step 7: Operating Cash Flow Margin</h2>
@@ -165,7 +160,6 @@ ax.spines["right"].set_visible(False)
 plt.tight_layout()
 plt.show()`}
         </SyntaxHighlighter>
-        <img src="/images/ocf_margin.png" alt="Operating Cash Flow Margin" />
 
         <h2 className="text-2xl font-semibold text-white mt-8">Next Steps</h2>
         <p className="text-slate-300">
