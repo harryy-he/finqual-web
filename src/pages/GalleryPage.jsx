@@ -1,15 +1,19 @@
 import { Helmet } from "react-helmet-async";
 import ContentWrapper from '../components/layout/ContentWrapper';
-import GraphingTutorialPage from '../components/gallery/graphing/GraphingTutorial';
 import GalleryCard from '../components/gallery/GalleryCard';
 
 export default function GalleryPage() {
 
   const galleryItems = [
     {
-      title: "Visualizing Financials with Finqual API",
+      title: "Visualizing Apple's financials with Finqual",
       description: "Learn how to fetch financial statements and create charts in Python.",
       to: "/gallery/graphing",
+    },
+    {
+      title: "Analysing Berkshire Hathaway's holdings with Finqual",
+      description: "Learn how to analyse Warren Buffett's investment decisions.",
+      to: "/gallery/13f",
     },
     // Add more items here
   ];

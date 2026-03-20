@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
-import { HelmetProvider } from "react-helmet-async";
 
 import Navbar from './components/layout/Navbar';
 import ScrollToTop from './components/shared/ScrollToTop';
@@ -20,6 +19,7 @@ import TermsPage from './pages/TermsPage';
 import PrivacyPage from './pages/PrivacyPage';
 import GalleryPage from './pages/GalleryPage';
 import GraphingTutorialPage from './components/gallery/graphing/GraphingTutorial';
+import InstitutionalPage from './components/gallery/13_f/InstitutionalTutorial';
 
 export default function App() {
   const [consent, setConsent] = useState(null);
@@ -42,6 +42,7 @@ export default function App() {
           <Route path="/googlesheets" element={<GoogleSheetsPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/gallery/graphing" element={<GraphingTutorialPage />} />
+          <Route path="/gallery/13f" element={<InstitutionalPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/success" element={<SuccessPage />} />
           <Route path="/terms" element={<TermsPage />} />
