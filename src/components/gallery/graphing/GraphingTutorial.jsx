@@ -122,8 +122,8 @@ const captions = [null, null, null, "Figure 1: Combined Financials"];
 export default function GraphingTutorialPage() {
   return (
     <TutorialTemplate
-      title="Visualizing Financials with Finqual API"
-      description="Fetch and visualize financials using Finqual API with Python, pandas, and Matplotlib."
+      title="Visualizing Financials with Finqual"
+      description="Fetch and visualize financials using Finqual with Python, pandas, and Matplotlib."
       steps={steps}
       codeBlocks={codeBlocks}
       images={images}

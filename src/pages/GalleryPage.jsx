@@ -12,7 +12,7 @@ export default function GalleryPage() {
     },
     {
       title: "Analysing Berkshire Hathaway's holdings with Finqual",
-      description: "Learn how to analyse Warren Buffett's investment decisions.",
+      description: "Learn how to break down and visualise Warren Buffett's investment decisions.",
       to: "/gallery/13f",
     },
     // Add more items here
