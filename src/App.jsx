@@ -41,8 +41,8 @@ export default function App() {
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/googlesheets" element={<GoogleSheetsPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/gallery/graphing" element={<GraphingTutorialPage />} />
-          <Route path="/gallery/13f" element={<InstitutionalPage />} />
+          <Route path="/gallery/visualizing-apple-financials" element={<GraphingTutorialPage />} />
+          <Route path="/gallery/berkshire-hathaway-holdings" element={<InstitutionalPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/success" element={<SuccessPage />} />
           <Route path="/terms" element={<TermsPage />} />

@@ -8,12 +8,12 @@ export default function GalleryPage() {
     {
       title: "Visualizing Apple's financials with Finqual",
       description: "Learn how to fetch financial statements and create charts in Python.",
-      to: "/gallery/graphing",
+      to: "/gallery/visualizing-apple-financials",
     },
     {
       title: "Analysing Berkshire Hathaway's holdings with Finqual",
       description: "Learn how to break down and visualise Warren Buffett's investment decisions.",
-      to: "/gallery/13f",
+      to: "/gallery/berkshire-hathaway-holdings",
     },
     // Add more items here
   ];
