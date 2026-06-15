@@ -11,7 +11,7 @@ export const DOCS_ENDPOINTS = [
     path: '/income-statement',
     description: 'Retrieve annual or quarterly income statements for a given ticker.',
     exampleUrl:
-      'https://finqual.leapcell.app/income-statement?ticker=AAPL&start=2020&end=2025&quarter=false&api_key=YOUR_API_KEY',
+      'https://finqual.up.railway.app/income-statement?ticker=AAPL&start=2020&end=2025&quarter=false&api_key=YOUR_API_KEY',
     exampleOutput: `{
   "ticker": "AAPL",
   "financials": {
@@ -36,7 +36,7 @@ export const DOCS_ENDPOINTS = [
     path: '/balance-sheet',
     description: 'Access company balance sheet data including assets, liabilities, and equity.',
     exampleUrl:
-      'https://finqual.leapcell.app/balance-sheet?ticker=AAPL&start=2020&end=2025&quarter=false&api_key=YOUR_API_KEY',
+      'https://finqual.up.railway.app/balance-sheet?ticker=AAPL&start=2020&end=2025&quarter=false&api_key=YOUR_API_KEY',
     exampleOutput: `{
   "ticker": "AAPL",
   "financials": {
@@ -74,7 +74,7 @@ export const DOCS_ENDPOINTS = [
     path: '/cash-flow-statement',
     description: 'Retrieve operating, investing, and financing cash flow data.',
     exampleUrl:
-      'https://finqual.leapcell.app/cash-flow-statement?ticker=AAPL&start=2020&end=2025&quarter=false&api_key=YOUR_API_KEY',
+      'https://finqual.up.railway.app/cash-flow-statement?ticker=AAPL&start=2020&end=2025&quarter=false&api_key=YOUR_API_KEY',
     exampleOutput: `{
   "ticker": "AAPL",
   "financials": {
@@ -92,7 +92,7 @@ export const DOCS_ENDPOINTS = [
     path: '/profitability-ratios',
     description: 'Evaluate margins and returns including ROE, ROA, and gross margin.',
     exampleUrl:
-      'https://finqual.leapcell.app/profitability-ratios?ticker=AAPL&start=2020&end=2025&quarter=false&api_key=YOUR_API_KEY',
+      'https://finqual.up.railway.app/profitability-ratios?ticker=AAPL&start=2020&end=2025&quarter=false&api_key=YOUR_API_KEY',
     exampleOutput: `{
   "ticker": "AAPL",
   "financials": {
@@ -112,7 +112,7 @@ export const DOCS_ENDPOINTS = [
     path: '/liquidity-ratios',
     description: 'Analyze short-term financial health using liquidity ratios.',
     exampleUrl:
-      'https://finqual.leapcell.app/liquidity-ratios?ticker=AAPL&start=2020&end=2025&quarter=false&api_key=YOUR_API_KEY',
+      'https://finqual.up.railway.app/liquidity-ratios?ticker=AAPL&start=2020&end=2025&quarter=false&api_key=YOUR_API_KEY',
     exampleOutput: `{
   "ticker": "AAPL",
   "financials": {
@@ -134,7 +134,7 @@ export const DOCS_ENDPOINTS = [
     ],
     paramsTitle: 'Query parameters',
     exampleUrl:
-      'https://finqual.leapcell.app/13f?cik=0001067983&period=2&api_key=YOUR_API_KEY',
+      'https://finqual.up.railway.app/13f?cik=0001067983&period=2&api_key=YOUR_API_KEY',
     exampleOutput: `[
   {
     "accessionNumber": "0001193125-26-054580",
@@ -190,7 +190,7 @@ export const DOCS_ENDPOINTS = [
     ],
     paramsTitle: 'Query parameters',
     exampleUrl:
-      'https://finqual.leapcell.app/insider-transactions?ticker=NVDA&period=1m&api_key=YOUR_API_KEY',
+      'https://finqual.up.railway.app/insider-transactions?ticker=NVDA&period=1m&api_key=YOUR_API_KEY',
     exampleOutput: `[
   {
     "accessionNumber": "0001588670-26-000004",
