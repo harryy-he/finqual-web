@@ -30,7 +30,7 @@ API_KEY = "YOUR_API_KEY"
 CIK = "0001067983"  # Berkshire Hathaway
 PERIOD = 2  # latest + previous filings
 
-url = f"https://finqual.leapcell.app/13f?cik={CIK}&period={PERIOD}&api_key={API_KEY}"
+url = f"https://finqual.up.railway.app/13f?cik={CIK}&period={PERIOD}&api_key={API_KEY}"
 resp = requests.get(url)
 data = resp.json()
 print(data)`,

@@ -34,9 +34,9 @@ START = 2020
 END = 2025
 QUARTER = False
 
-income_url = f"https://finqual.leapcell.app/income-statement?ticker={TICKER}&start={START}&end={END}&quarter={QUARTER}&api_key={API_KEY}"
-cashflow_url = f"https://finqual.leapcell.app/cash-flow-statement?ticker={TICKER}&start={START}&end={END}&quarter={QUARTER}&api_key={API_KEY}"
-balance_url = f"https://finqual.leapcell.app/balance-sheet?ticker={TICKER}&start={START}&end={END}&quarter={QUARTER}&api_key={API_KEY}"
+income_url = f"https://finqual.up.railway.app/income-statement?ticker={TICKER}&start={START}&end={END}&quarter={QUARTER}&api_key={API_KEY}"
+cashflow_url = f"https://finqual.up.railway.app/cash-flow-statement?ticker={TICKER}&start={START}&end={END}&quarter={QUARTER}&api_key={API_KEY}"
+balance_url = f"https://finqual.up.railway.app/balance-sheet?ticker={TICKER}&start={START}&end={END}&quarter={QUARTER}&api_key={API_KEY}"
 
 income_data = requests.get(income_url).json()
 cashflow_data = requests.get(cashflow_url).json()

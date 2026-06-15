@@ -6,7 +6,7 @@ export default function EndpointCard({ ep, ParamsTable }) {
   const [activeLang, setActiveLang] = useState(LANGUAGES[0]);
 
   const getCode = (lang) => {
-    const baseUrl = `https://finqual.leapcell.app${ep.path}`;
+    const baseUrl = `https://finqual.up.railway.app${ep.path}`;
 
     const is13F = ep.path === '/13f';
     const isInsider = ep.path === '/insider-transactions';
